@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>TriMax Sales Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#0B1628;--navy2:#111D33;--navy3:#162240;
+  --blue:#2F6FEB;--green:#16A34A;--amber:#D97706;
+  --red:#DC2626;--purple:#7C3AED;--slate:#64748B;
+  --border:#1E2D47;--card:#162240;--text:#E2E8F0;--muted:#94A3B8;
+  --surface:#0F1A2E;--radius:10px;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --sb-w:230px;--topbar-h:60px;--bnav-h:64px;
+}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--surface);color:var(--text);min-height:100vh;min-height:100dvh;overflow-x:hidden}
+
+/* ── LOGIN & AUTH SCREENS ─────────────────────────────────────────────── */
+.auth-page{display:none;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;background:var(--navy);position:relative;overflow:hidden;padding:20px}
+.auth-page.visible{display:flex}
+.auth-page::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(47,111,235,.18) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none}
+.auth-page::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.12) 0%,transparent 70%);bottom:-80px;left:-80px;pointer-events:none}
+.auth-box{background:var(--navy2);border:1px solid var(--border);border-radius:20px;padding:40px 36px;width:100%;max-width:420px;position:relative;z-index:1;animation:fadeIn .25s ease}
+.auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.auth-logo-icon{width:38px;height:38px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.auth-logo-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.auth-logo-text{font-size:18px;font-weight:600;letter-spacing:-.3px}
+.auth-logo-text span{color:var(--blue)}
+.auth-title{font-size:24px;font-weight:600;letter-spacing:-.5px;margin-bottom:6px}
+.auth-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+.lg{margin-bottom:15px}
+.lg-label{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.lg-input{width:100%;background:var(--navy3);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-family:var(--font);font-size:16px;color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none}
+.lg-input:focus{border-color:var(--blue)}
+.lg-input::placeholder{color:var(--slate)}
+.btn-login{width:100%;background:var(--blue);border:none;border-radius:var(--radius);padding:13px;font-family:var(--font);font-size:15px;font-weight:600;color:#fff;cursor:pointer;transition:opacity .2s;margin-top:8px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-login:hover{opacity:.9}.btn-login:active{opacity:.8}
+.btn-login svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.auth-error{background:rgba(220,38,38,.15);color:#FCA5A5;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none;border:1px solid rgba(220,38,38,.25)}
+.auth-info{background:rgba(47,111,235,.12);color:#6EA4F5;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px;border:1px solid rgba(47,111,235,.25);line-height:1.5}
+.login-hint{margin-top:18px;padding-top:18px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.9}
+.login-hint strong{color:var(--text);font-weight:500}
+.login-hint code{background:var(--navy3);padding:1px 6px;border-radius:4px;font-family:var(--mono)}
+/* OTP boxes */
+.otp-wrap{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.otp-box{width:46px;height:54px;background:var(--navy3);border:2px solid var(--border);border-radius:10px;font-size:22px;font-weight:600;text-align:center;color:var(--text);outline:none;transition:border-color .2s;font-family:var(--mono);-webkit-appearance:none}
+.otp-box:focus{border-color:var(--blue)}
+.otp-email-display{text-align:center;font-size:13px;color:var(--muted);margin-bottom:4px}
+.otp-email-display strong{color:var(--text)}
+.otp-timer{text-align:center;font-size:12px;color:var(--muted);margin-top:8px;font-family:var(--mono)}
+.otp-timer.urgent{color:#FCA5A5}
+.link-btn{background:none;border:none;color:#6EA4F5;cursor:pointer;font-family:var(--font);font-size:13px;padding:0;text-decoration:underline;text-underline-offset:2px}
+.link-btn:disabled{color:var(--muted);cursor:not-allowed;text-decoration:none}
+.back-link{display:flex;align-items:center;gap:6px;color:var(--muted);cursor:pointer;font-size:13px;margin-top:16px;background:none;border:none;font-family:var(--font);padding:0;width:100%;justify-content:center}
+.back-link:hover{color:var(--text)}
+.back-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 2FA badge */
+.twofa-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600}
+.twofa-badge.on{background:rgba(22,163,74,.15);color:#4ADE80}
+.twofa-badge.off{background:rgba(100,116,139,.15);color:#94A3B8}
+.twofa-badge svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── APP SHELL ─────────────────────────────────────────────────────────── */
+#app{display:none;min-height:100vh;min-height:100dvh}
+/* MOBILE TOPBAR */
+#mobile-topbar{display:none;position:fixed;top:0;left:0;right:0;height:var(--topbar-h);background:var(--navy2);border-bottom:1px solid var(--border);z-index:200;align-items:center;justify-content:space-between;padding:0 16px;gap:12px}
+.mob-logo{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.mob-logo-icon{width:28px;height:28px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mob-logo-icon svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mob-logo-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mob-logo-name span{color:var(--blue)}
+.mob-page-label{font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.hamburger{background:none;border:1px solid var(--border);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);flex-shrink:0}
+.hamburger svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* SIDEBAR */
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;opacity:0;transition:opacity .25s}
+#sidebar-overlay.open{display:block;opacity:1}
+#sidebar{width:var(--sb-w);background:var(--navy2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;height:100dvh;z-index:400;overflow-y:auto;transition:transform .25s ease}
+.sb-logo{padding:20px 18px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);flex-shrink:0}
+.sb-logo-icon{width:30px;height:30px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-logo-icon svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sb-logo-name{font-size:14px;font-weight:600;letter-spacing:-.3px;line-height:1.2}
+.sb-logo-name span{color:var(--blue)}
+.sb-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;padding:4px;border-radius:6px;display:none;align-items:center}
+.sb-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sb-section{padding:14px 14px 5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--slate)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;margin:1px 8px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;min-height:42px}
+.nav-item:hover{background:var(--navy3);color:var(--text)}
+.nav-item.active{background:rgba(47,111,235,.18);color:#6EA4F5}
+.nav-item svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--blue);color:#fff;border-radius:99px;font-size:10px;font-weight:600;padding:1px 7px;font-family:var(--mono)}
+.sb-bottom{margin-top:auto;padding:12px;border-top:1px solid var(--border);flex-shrink:0;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.user-pill{display:flex;align-items:center;gap:10px}
+.user-av{width:32px;height:32px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0;cursor:pointer}
+.user-av:hover{opacity:.85}
+.user-info{flex:1;min-width:0;cursor:pointer}
+.user-info:hover .user-name{color:#6EA4F5}
+.user-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s}
+.user-role{font-size:11px;color:var(--muted)}
+.logout-btn{background:none;border:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:6px;display:flex;align-items:center;transition:color .15s;min-width:32px;min-height:32px;justify-content:center}
+.logout-btn:hover{color:#FCA5A5}
+.logout-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* MAIN */
+#main{margin-left:var(--sb-w);min-height:100vh;min-height:100dvh}
+.topbar{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface);position:sticky;top:0;z-index:50;gap:12px}
+.topbar-left{min-width:0;flex:1}
+.page-title{font-size:18px;font-weight:600;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.btn{padding:8px 14px;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:6px;min-height:36px;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{opacity:.9}
+.btn-outline{background:transparent;color:var(--muted);border:1px solid var(--border)}.btn-outline:hover{color:var(--text);border-color:var(--slate)}
+.btn-danger{background:transparent;color:#FCA5A5;border:1px solid rgba(220,38,38,.3)}.btn-danger:hover{background:rgba(220,38,38,.08)}
+.btn-green{background:rgba(22,163,74,.15);color:#4ADE80;border:1px solid rgba(22,163,74,.3)}.btn-green:hover{background:rgba(22,163,74,.25)}
+.btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.content{padding:20px}.panel{display:none}.panel.active{display:block}
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.kpi-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:8px}
+.kpi-val{font-size:22px;font-weight:600;letter-spacing:-.5px;line-height:1}
+.kpi-val.blue{color:#6EA4F5}.kpi-val.green{color:#4ADE80}.kpi-val.amber{color:#FCD34D}.kpi-val.purple{color:#A78BFA}.kpi-val.teal{color:#34D399}
+/* TABLE */
+.tw{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px}
+.th{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tt{font-size:13px;font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fsel,.finp{background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-family:var(--font);font-size:12px;color:var(--text);outline:none;height:32px;-webkit-appearance:none}
+.fsel:focus,.finp:focus{border-color:var(--blue)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:500px}
+thead th{background:var(--navy3);padding:9px 14px;text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+/* BADGES */
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600;white-space:nowrap}
+.badge-blue{background:rgba(47,111,235,.2);color:#6EA4F5}
+.badge-green{background:rgba(22,163,74,.2);color:#4ADE80}
+.badge-red{background:rgba(220,38,38,.2);color:#FCA5A5}
+.badge-amber{background:rgba(217,119,6,.2);color:#FCD34D}
+.badge-purple{background:rgba(124,58,237,.2);color:#C4B5FD}
+.badge-slate{background:rgba(100,116,139,.2);color:#CBD5E1}
+/* PROGRESS */
+.pw{background:rgba(255,255,255,.07);border-radius:4px;height:5px;width:60px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:5px}
+.pf{height:100%;border-radius:4px;background:var(--blue)}
+.pf.green{background:#4ADE80}.pf.amber{background:#FCD34D}.pf.red{background:#FCA5A5}
+/* CHARTS */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.cc-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:14px}
+/* MEMBER FORM */
+.fc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.fc-title{font-size:18px;font-weight:600;letter-spacing:-.4px;margin-bottom:5px}
+.fc-sub{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.full{grid-template-columns:1fr}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fg input,.fg select,.fg textarea{background:var(--navy3);border:1px solid var(--border);border-radius:8px;padding:11px 13px;font-family:var(--font);font-size:16px;color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none;min-height:44px}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue)}
+.fg textarea{resize:vertical;min-height:80px;font-size:14px}
+.fg select option{background:var(--navy2)}
+.fdivider{height:1px;background:var(--border);margin:20px 0}
+.btn-submit{background:var(--blue);color:#fff;border:none;border-radius:var(--radius);padding:13px 24px;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;display:inline-flex;align-items:center;gap:8px;min-height:48px;width:100%;justify-content:center}
+.btn-submit:hover{opacity:.9}
+.btn-submit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.success-toast{background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.3);color:#4ADE80;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:13px;display:none;align-items:center;gap:8px}
+.sub-meta{font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* MODAL */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:flex-end;justify-content:center}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--navy2);border:1px solid var(--border);border-radius:16px 16px 0 0;padding:28px 24px;width:100%;max-width:540px;position:relative;animation:slideUp .25s ease;max-height:92vh;overflow-y:auto;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.modal-title{font-size:17px;font-weight:600;letter-spacing:-.3px;margin-bottom:3px}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:6px;display:flex;align-items:center;min-width:32px;min-height:32px;justify-content:center}
+.modal-close:hover{color:var(--text)}
+.modal-close svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.mg{display:flex;flex-direction:column;gap:6px}
+.mg label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mg input,.mg select{background:var(--navy3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:var(--font);font-size:16px;color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none;min-height:44px}
+.mg input:focus,.mg select:focus{border-color:var(--blue)}
+.mg select option{background:var(--navy2)}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.modal-err{background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.25);color:#FCA5A5;border-radius:8px;padding:9px 12px;font-size:12px;margin-bottom:12px;display:none}
+.modal-ok{background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.25);color:#4ADE80;border-radius:8px;padding:9px 12px;font-size:12px;margin-bottom:12px;display:none}
+/* toggle switch */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-info{flex:1;min-width:0}
+.toggle-label{font-size:13px;font-weight:500}
+.toggle-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.toggle{position:relative;width:40px;height:22px;flex-shrink:0;margin-left:12px}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-slider{position:absolute;cursor:pointer;inset:0;background:var(--navy3);border:1px solid var(--border);border-radius:99px;transition:.2s}
+.toggle-slider:before{content:'';position:absolute;height:16px;width:16px;left:2px;bottom:2px;background:var(--muted);border-radius:50%;transition:.2s}
+.toggle input:checked+.toggle-slider{background:rgba(47,111,235,.3);border-color:var(--blue)}
+.toggle input:checked+.toggle-slider:before{transform:translateX(18px);background:var(--blue)}
+/* EmailJS setup notice */
+.setup-banner{background:rgba(217,119,6,.1);border:1px solid rgba(217,119,6,.3);border-radius:10px;padding:14px 16px;margin-bottom:20px;display:none}
+.setup-banner-title{font-size:13px;font-weight:600;color:#FCD34D;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.setup-banner-title svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.setup-banner-text{font-size:12px;color:var(--muted);line-height:1.6}
+/* User management */
+.role-pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.role-pill.admin{background:rgba(47,111,235,.18);color:#6EA4F5}
+.role-pill.member{background:rgba(124,58,237,.18);color:#C4B5FD}
+.you-badge{background:rgba(22,163,74,.15);color:#4ADE80;border-radius:99px;font-size:10px;font-weight:600;padding:2px 7px;margin-left:6px}
+.src-tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:500}
+.src-tag.builtin{background:rgba(100,116,139,.15);color:#94A3B8}
+.src-tag.custom{background:rgba(22,163,74,.12);color:#4ADE80}
+.icon-btn{background:none;border:1px solid var(--border);border-radius:7px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);transition:all .15s;vertical-align:middle;font-size:0;line-height:0;min-width:32px}
+.icon-btn:hover:not([disabled]){color:var(--text);border-color:var(--slate)}
+.icon-btn.danger:hover:not([disabled]){color:#FCA5A5;border-color:rgba(220,38,38,.4);background:rgba(220,38,38,.08)}
+.icon-btn[disabled]{opacity:.3;cursor:not-allowed}
+.icon-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* BOTTOM NAV */
+#bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy2);border-top:1px solid var(--border);z-index:200;padding:8px 4px;padding-bottom:max(8px,env(safe-area-inset-bottom));justify-content:space-around;align-items:center}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;border-radius:8px;cursor:pointer;color:var(--muted);transition:color .15s;min-width:52px;position:relative;border:none;background:none;font-family:var(--font)}
+.bnav-item.active{color:#6EA4F5}
+.bnav-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bnav-label{font-size:9px;font-weight:500;letter-spacing:.02em;white-space:nowrap}
+.bnav-dot{position:absolute;top:4px;right:8px;width:8px;height:8px;background:var(--blue);border-radius:50%;border:2px solid var(--navy2);display:none}
+.bnav-dot.show{display:block}
+/* ANIMATIONS */
+
+
+/* Closure outcome cards */
+.closure-option.selected-won{border-color:#16A34A !important;background:rgba(22,163,74,.1) !important}
+.closure-option.selected-lost{border-color:var(--slate) !important;background:rgba(100,116,139,.1) !important}
+.closure-option:hover{border-color:var(--slate) !important}
+
+
+/* Last login badge */
+.last-login{font-size:11px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
+.last-login.recent{color:#4ADE80}
+.last-login.today{color:#4ADE80;font-weight:600}
+.last-login.never{color:var(--slate);font-style:italic}
+/* User action row */
+.user-actions{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+/* Inline delete confirm */
+.del-confirm{display:inline-flex;align-items:center;gap:6px;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:8px;padding:4px 8px}
+.del-confirm-text{font-size:11px;color:#FCA5A5;white-space:nowrap}
+.del-yes{background:var(--red);color:#fff;border:none;border-radius:5px;padding:3px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.del-no{background:none;border:none;color:var(--muted);font-size:11px;cursor:pointer;font-family:var(--font);padding:3px 6px}
+
+/* Notification bell pulse */
+@keyframes bellPulse{0%,100%{transform:rotate(0)}15%{transform:rotate(15deg)}30%{transform:rotate(-13deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}75%{transform:rotate(4deg)}}
+.bell-ring{animation:bellPulse .7s ease}
+/* Reminder cards */
+.remind-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:flex-start;gap:12px}
+.remind-card.urgent{border-color:rgba(220,38,38,.4);background:rgba(220,38,38,.04)}
+.remind-card.warning{border-color:rgba(217,119,6,.35);background:rgba(217,119,6,.04)}
+.remind-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.remind-dot.urgent{background:var(--red)}
+.remind-dot.warning{background:var(--amber)}
+.remind-dot.ok{background:var(--green)}
+.remind-card-body{flex:1;min-width:0}
+.remind-card-title{font-size:13px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.remind-card-meta{font-size:11px;color:var(--muted);line-height:1.5}
+.remind-card-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.remind-btn{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:none;color:var(--muted);font-family:var(--font);transition:all .15s}
+.remind-btn:hover{color:var(--text);border-color:var(--slate)}
+.remind-btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.remind-btn.primary:hover{opacity:.9}
+.remind-btn.dismiss{color:var(--muted)}
+/* Stat mini cards for My Sales */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center}
+.stat-val{font-size:20px;font-weight:600;letter-spacing:-.4px;margin-bottom:2px}
+.stat-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+/* Nature pill */
+.nature-pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600}
+.nature-wl{background:rgba(47,111,235,.18);color:#6EA4F5}
+.nature-ip{background:rgba(124,58,237,.18);color:#C4B5FD}
+/* Notif permission banner */
+.notif-banner{background:rgba(47,111,235,.1);border:1px solid rgba(47,111,235,.25);border-radius:10px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notif-banner-text{font-size:13px;color:var(--muted);line-height:1.5;flex:1}
+.notif-banner-text strong{color:var(--text)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.panel.active,.fc,.auth-box{animation:fadeIn .2s ease}
+/* RESPONSIVE */
+@media(max-width:768px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0)}
+  .sb-close{display:flex}
+  #mobile-topbar{display:flex}
+  #bottom-nav{display:flex}
+  #main{margin-left:0;padding-top:var(--topbar-h);padding-bottom:var(--bnav-h)}
+  .content{padding:14px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .kpi-val{font-size:18px}.kpi-label{font-size:9px}
+  .charts-grid{grid-template-columns:1fr}
+  .topbar{padding:12px 16px}
+  .page-title{font-size:16px}.page-subtitle{display:none}
+  .btn-text{display:none}
+  .form-row{grid-template-columns:1fr}.modal-row{grid-template-columns:1fr}
+  .login-box{padding:28px 24px}.auth-title{font-size:22px}
+  .fc{padding:18px}
+  .otp-box{width:42px;height:50px;font-size:20px}
+}
+@media(min-width:769px){
+  #sidebar{transform:none !important}
+  #sidebar-overlay{display:none !important}
+  #mobile-topbar{display:none !important}
+  #bottom-nav{display:none !important}
+  .sb-close{display:none !important}
+  #main{padding-top:0;padding-bottom:0}
+  .modal-backdrop{align-items:center}
+  .modal{border-radius:16px;max-width:540px}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .btn-submit{width:auto}
+}
+@media(max-width:400px){
+  .otp-box{width:38px;height:46px;font-size:18px}
+  .otp-wrap{gap:6px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN SCREEN ══════════ -->
+<div class="auth-page visible" id="login-page">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <span class="auth-logo-text">TriMax <span>Sales Suite</span></span>
+    </div>
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-sub">Admins see the full dashboard. Team members submit opportunities.</p>
+    <div class="auth-error" id="loginError">Incorrect username or password.</div>
+    <div class="lg"><label class="lg-label">Username</label><input class="lg-input" type="text" id="loginUser" placeholder="your.username" autocomplete="username" autocapitalize="none"></div>
+    <div class="lg"><label class="lg-label">Password</label><input class="lg-input" type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password"></div>
+    <button class="btn-login" id="loginBtn" onclick="doLogin()">
+      <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      Sign in
+    </button>
+    <div class="login-hint">
+      <strong>Admins:</strong> admin1 / admin2 / manager<br>
+      <strong>Team:</strong> arjun / priya / rohan / kavita / sanjay / neha<br>
+      Default password: <code>Sales2026</code>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ OTP VERIFICATION SCREEN ══════════ -->
+<div class="auth-page" id="otp-page">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <span class="auth-logo-text">TriMax <span>Sales Suite</span></span>
+    </div>
+    <h1 class="auth-title">Check your email</h1>
+    <div class="auth-error" id="otpError"></div>
+    <p class="otp-email-display">Code sent to <strong id="otpEmailDisplay">—</strong></p>
+    <div class="otp-wrap">
+      <input class="otp-box" type="tel" maxlength="1" id="otp0" oninput="otpInput(0)" onkeydown="otpKey(event,0)">
+      <input class="otp-box" type="tel" maxlength="1" id="otp1" oninput="otpInput(1)" onkeydown="otpKey(event,1)">
+      <input class="otp-box" type="tel" maxlength="1" id="otp2" oninput="otpInput(2)" onkeydown="otpKey(event,2)">
+      <input class="otp-box" type="tel" maxlength="1" id="otp3" oninput="otpInput(3)" onkeydown="otpKey(event,3)">
+      <input class="otp-box" type="tel" maxlength="1" id="otp4" oninput="otpInput(4)" onkeydown="otpKey(event,4)">
+      <input class="otp-box" type="tel" maxlength="1" id="otp5" oninput="otpInput(5)" onkeydown="otpKey(event,5)">
+    </div>
+    <div class="otp-timer" id="otpTimer">Expires in 5:00</div>
+    <button class="btn-login" onclick="verifyOTP()" style="margin-top:16px">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      Verify Code
+    </button>
+    <div style="text-align:center;margin-top:14px;font-size:13px;color:var(--muted)">
+      Didn't get it? <button class="link-btn" id="resendBtn" onclick="resendOTP()">Resend code</button>
+    </div>
+    <button class="back-link" onclick="backToLogin()">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to login
+    </button>
+  </div>
+</div>
+
+<!-- ══════════ APP ══════════ -->
+<div id="app">
+  <div id="mobile-topbar">
+    <div class="mob-logo">
+      <div class="mob-logo-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <span class="mob-logo-name">TriMax <span>Sales Suite</span></span>
+    </div>
+    <span class="mob-page-label" id="mob-page-label"></span>
+    <button class="hamburger" onclick="openSidebar()"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+  <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+  <div id="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <span class="sb-logo-name">TriMax <span>Sales Suite</span></span>
+      <button class="sb-close" onclick="closeSidebar()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div id="admin-nav">
+      <div class="sb-section">Dashboard</div>
+      <div class="nav-item active" onclick="switchTab('overview')" id="nav-overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Overview</div>
+      <div class="nav-item" onclick="switchTab('pipeline')" id="nav-pipeline"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h8"/></svg>Pipeline</div>
+      <div class="nav-item" onclick="switchTab('revenue')" id="nav-revenue"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Revenue</div>
+      <div class="nav-item" onclick="switchTab('reps')" id="nav-reps"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Reps</div>
+      <div class="nav-item" onclick="switchTab('products')" id="nav-products"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Products</div>
+      <div class="sb-section">Team</div>
+      <div class="nav-item" onclick="switchTab('submissions')" id="nav-submissions"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Submissions<span class="nav-badge" id="sub-badge">0</span></div>
+      <div class="nav-item" onclick="switchTab('sales')" id="nav-sales"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Sales Submitted<span class="nav-badge" id="sales-badge" style="background:var(--green)">0</span></div>
+      <div class="sb-section">My Work</div>
+      <div class="nav-item" onclick="adminSwitchToMember('opportunity')" id="nav-am-opportunity"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Submit Opportunity</div>
+      <div class="nav-item" onclick="adminSwitchToMember('editopportunity')" id="nav-am-editopportunity"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit Opportunity</div>
+      <div class="nav-item" onclick="adminSwitchToMember('closure')" id="nav-am-closure"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Closure</div>
+      <div class="nav-item" onclick="adminSwitchToMember('mysales')" id="nav-am-mysales"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>My Closed Sales</div>
+      <div class="nav-item" onclick="adminSwitchToMember('reminders')" id="nav-am-reminders"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Reminders</div>
+      <div class="sb-section">Settings</div>
+      <div class="nav-item" onclick="switchTab('users')" id="nav-users"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/><line x1="20" y1="8" x2="20" y2="14"/></svg>Manage Users</div>
+      <div class="nav-item" onclick="switchTab('emailconfig')" id="nav-emailconfig"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email / 2FA Setup</div>
+    </div>
+    <div id="member-nav" style="display:none">
+      <div class="sb-section">My Work</div>
+      <div class="nav-item active" onclick="switchMemberTab('opportunity')" id="mnav-opportunity"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Submit Opportunity</div>
+      <div class="nav-item" onclick="switchMemberTab('editopportunity')" id="mnav-editopportunity"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit Opportunity</div>
+      <div class="nav-item" onclick="switchMemberTab('closure')" id="mnav-closure"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Closure</div>
+      <div class="sidebar-section" style="padding:14px 14px 5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--slate)">My Activity</div>
+      <div class="nav-item" onclick="switchMemberTab('mysales')" id="mnav-mysales"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>My Closed Sales</div>
+      <div class="nav-item" onclick="switchMemberTab('reminders')" id="mnav-reminders"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Reminders<span class="nav-badge" id="reminder-badge" style="background:#D97706;display:none">0</span></div>
+    </div>
+    <div class="sb-bottom">
+      <div class="user-pill">
+        <div class="user-av" id="sidebarAvatar" onclick="openProfileModal()" title="Profile & Security">A</div>
+        <div class="user-info" onclick="openProfileModal()" title="Profile & Security">
+          <div class="user-name" id="sidebarName">Admin</div>
+          <div class="user-role" id="sidebarRole">Administrator</div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()" title="Sign out"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="main">
+    <div id="admin-view">
+
+      <!-- OVERVIEW -->
+      <div class="panel active" id="panel-overview">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Overview</div><div class="page-subtitle">FY 2026 · Jan–Mar · 6 Reps</div></div>
+        <div class="topbar-actions"><button class="btn btn-primary" onclick="switchTab('submissions')"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="btn-text">Submissions</span></button></div></div>
+        <div class="content">
+          <div class="kpi-grid" id="ov-kpis"></div>
+          <div class="charts-grid">
+            <div class="cc"><div class="cc-title">Pipeline by Stage</div><div style="position:relative;height:200px"><canvas id="ov-stage"></canvas></div></div>
+            <div class="cc"><div class="cc-title">Rep Attainment %</div><div style="position:relative;height:200px"><canvas id="ov-attain"></canvas></div></div>
+          </div>
+          <div class="tw"><div class="th"><div class="tt">Recent Submissions</div><button class="btn btn-outline" onclick="switchTab('submissions')">View all →</button></div>
+          <div class="tscroll"><table><thead><tr><th>Entity</th><th>Deal</th><th>Client</th><th>By</th><th>Value</th><th>Stage</th></tr></thead><tbody id="recent-subs"></tbody></table></div></div>
+        </div>
+      </div>
+
+      <!-- PIPELINE -->
+      <div class="panel" id="panel-pipeline">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Pipeline</div><div class="page-subtitle">All deals and opportunities</div></div>
+        <div class="topbar-actions"><button class="btn btn-outline" onclick="dlCSV('pipeline')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="btn-text">Export</span></button></div></div>
+        <div class="content">
+          <div class="kpi-grid" id="pipe-kpis"></div>
+          <div class="tw"><div class="th"><div class="tt">All Deals</div><div class="filters">
+            <select class="fsel" id="pf-status" onchange="renderPipeline()"><option value="">All Status</option><option>Active</option><option>Won</option><option>Lost</option></select>
+            <select class="fsel" id="pf-stage" onchange="renderPipeline()"><option value="">All Stages</option><option>Prospecting</option><option>Qualification</option><option>Proposal</option><option>Negotiation</option><option>Closed Won</option><option>Closed Lost</option></select>
+            <input class="finp" id="pf-q" placeholder="Search…" oninput="renderPipeline()" style="width:110px">
+          </div></div>
+          <div class="tscroll"><table><thead><tr><th>ID</th><th>Deal</th><th>Client</th><th>Rep</th><th>Stage</th><th>Value</th><th>Prob.</th><th>Weighted</th><th>Priority</th><th>Close</th><th>Status</th></tr></thead><tbody id="pipe-table"></tbody></table></div></div>
+        </div>
+      </div>
+
+      <!-- REVENUE -->
+      <div class="panel" id="panel-revenue">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Revenue &amp; Targets</div><div class="page-subtitle">Monthly actuals vs targets</div></div>
+        <div class="topbar-actions"><button class="btn btn-outline" onclick="dlCSV('revenue')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="btn-text">Export</span></button></div></div>
+        <div class="content">
+          <div class="kpi-grid" id="rev-kpis"></div>
+          <div class="cc" style="margin-bottom:16px"><div class="cc-title">YTD Revenue vs Target</div><div style="position:relative;height:260px"><canvas id="rev-chart"></canvas></div></div>
+          <div class="tw"><div class="th"><div class="tt">Monthly Breakdown</div></div>
+          <div class="tscroll"><table><thead><tr><th>Rep</th><th>Jan</th><th>Feb</th><th>Mar</th><th>YTD</th><th>Target</th><th>Attainment</th></tr></thead><tbody id="rev-table"></tbody></table></div></div>
+        </div>
+      </div>
+
+      <!-- REPS -->
+      <div class="panel" id="panel-reps">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Rep Performance</div><div class="page-subtitle">Scorecard and rankings</div></div>
+        <div class="topbar-actions"><button class="btn btn-outline" onclick="dlCSV('reps')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="btn-text">Export</span></button></div></div>
+        <div class="content">
+          <div class="kpi-grid" id="rep-kpis"></div>
+          <div class="charts-grid">
+            <div class="cc"><div class="cc-title">Revenue Leaderboard</div><div style="position:relative;height:220px"><canvas id="rep-rev"></canvas></div></div>
+            <div class="cc"><div class="cc-title">Win Rate by Rep</div><div style="position:relative;height:220px"><canvas id="rep-wr"></canvas></div></div>
+          </div>
+          <div class="tw"><div class="th"><div class="tt">Full Scorecard</div></div>
+          <div class="tscroll"><table><thead><tr><th>Rank</th><th>Rep</th><th>Region</th><th>Won</th><th>Lost</th><th>Win Rate</th><th>YTD Revenue</th><th>Target</th><th>Attainment</th><th>Calls</th></tr></thead><tbody id="rep-table"></tbody></table></div></div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="panel" id="panel-products">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Products &amp; Categories</div><div class="page-subtitle">Revenue by product line</div></div>
+        <div class="topbar-actions"><button class="btn btn-outline" onclick="dlCSV('products')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="btn-text">Export</span></button></div></div>
+        <div class="content">
+          <div class="kpi-grid" id="prod-kpis"></div>
+          <div class="charts-grid">
+            <div class="cc"><div class="cc-title">Revenue by Product</div><div style="position:relative;height:240px"><canvas id="prod-rev"></canvas></div></div>
+            <div class="cc"><div class="cc-title">Gross Margin %</div><div style="position:relative;height:240px"><canvas id="prod-mg"></canvas></div></div>
+          </div>
+          <div class="tw"><div class="th"><div class="tt">Product Details</div></div>
+          <div class="tscroll"><table><thead><tr><th>Product</th><th>Category</th><th>Units</th><th>Unit Price</th><th>Revenue</th><th>Target</th><th>Attainment</th><th>Margin</th><th>Top Rep</th></tr></thead><tbody id="prod-table"></tbody></table></div></div>
+        </div>
+      </div>
+
+      <!-- SUBMISSIONS -->
+      <div class="panel" id="panel-submissions">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Submissions</div><div class="page-subtitle">Opportunities from team members</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" onclick="dlCSV('submissions')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="btn-text">Export</span></button>
+          <button class="btn btn-danger" onclick="clearSubs()"><span class="btn-text">Clear All</span></button>
+        </div></div>
+        <div class="content">
+          <div class="kpi-grid" id="sub-kpis"></div>
+          <div class="tw"><div class="th"><div class="tt">All Submissions</div><div class="filters">
+            <select class="fsel" id="sf-rep" onchange="renderSubs()"><option value="">All Reps</option></select>
+            <select class="fsel" id="sf-stage" onchange="renderSubs()"><option value="">All Stages</option><option>Prospecting</option><option>Qualification</option><option>Proposal</option><option>Negotiation</option></select>
+          </div></div>
+          <div class="tscroll"><table><thead><tr><th>Date</th><th>Entity</th><th>Deal</th><th>Client</th><th>By</th><th>Stage</th><th>Value</th><th>Prob.</th><th>Close</th><th>Priority</th><th>Notes</th></tr></thead><tbody id="sub-table"></tbody></table></div></div>
+        </div>
+      </div>
+
+      <!-- MANAGE USERS -->
+      <div class="panel" id="panel-users">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Manage Users</div><div class="page-subtitle">Add, edit or remove team members — track last login activity</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" onclick="refreshLastLogins()" title="Refresh login times"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span class="btn-text">Refresh</span></button>
+          <button class="btn btn-primary" onclick="openAddModal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="btn-text">Add User</span></button>
+        </div></div>
+        <div class="content">
+          <div class="setup-banner" id="userSetupBanner">
+            <div class="setup-banner-title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>EmailJS not configured — 2FA emails won't send</div>
+            <div class="setup-banner-text">Go to <strong>Email / 2FA Setup</strong> in the sidebar to configure your EmailJS credentials before enabling 2FA for any user.</div>
+          </div>
+          <div class="kpi-grid" id="user-kpis"></div>
+          <div class="tw"><div class="th"><div class="tt">All Users</div><div class="filters">
+            <select class="fsel" id="uf-role" onchange="renderUsers()"><option value="">All Roles</option><option value="admin">Admins</option><option value="member">Members</option></select>
+          </div></div>
+          <div class="tscroll"><table><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>2FA</th><th>Type</th><th>Last Login</th><th>Actions</th></tr></thead><tbody id="user-table"></tbody></table></div></div>
+        </div>
+      </div>
+
+      <!-- EMAIL / 2FA SETUP -->
+      <div class="panel" id="panel-emailconfig">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Email &amp; 2FA Setup</div><div class="page-subtitle">Configure EmailJS to enable two-factor authentication</div></div></div>
+        <div class="content">
+          <div class="tw" style="max-width:640px">
+            <div class="th"><div class="tt">EmailJS Configuration</div></div>
+            <div style="padding:20px">
+              <div class="auth-info" style="margin-bottom:20px">
+                <strong>How to get your EmailJS credentials (free):</strong><br>
+                1. Go to <strong>emailjs.com</strong> and create a free account<br>
+                2. Add an <strong>Email Service</strong> (Gmail, Outlook, etc.) → copy the <strong>Service ID</strong><br>
+                3. Create an <strong>Email Template</strong> using the variables below → copy the <strong>Template ID</strong><br>
+                4. Go to <strong>Account → API Keys</strong> → copy your <strong>Public Key</strong>
+              </div>
+              <div class="auth-info" style="margin-bottom:20px;background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.3);color:#C4B5FD">
+                <strong>Email Template variables to use:</strong><br>
+                <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px">{{to_email}}</code> &nbsp;
+                <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px">{{to_name}}</code> &nbsp;
+                <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px">{{otp_code}}</code> &nbsp;
+                <code style="background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px">{{app_name}}</code>
+              </div>
+              <div class="modal-err" id="ejsErr"></div>
+              <div class="modal-ok" id="ejsOk"></div>
+              <div class="modal-row">
+                <div class="mg"><label>Service ID *</label><input type="text" id="ejs-service" placeholder="service_xxxxxxx" autocomplete="off" autocapitalize="none"></div>
+                <div class="mg"><label>Template ID *</label><input type="text" id="ejs-template" placeholder="template_xxxxxxx" autocomplete="off" autocapitalize="none"></div>
+              </div>
+              <div class="modal-row" style="grid-template-columns:1fr">
+                <div class="mg"><label>Public Key *</label><input type="text" id="ejs-pubkey" placeholder="Your EmailJS public key" autocomplete="off" autocapitalize="none"></div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="saveEmailJSConfig()">Save Configuration</button>
+                <button class="btn btn-outline" onclick="testEmailJS()" id="testEmailBtn">Send Test Email</button>
+                <button class="btn btn-danger" onclick="clearEmailJSConfig()">Clear Config</button>
+              </div>
+              <div id="ejsStatus" style="margin-top:16px;font-size:13px;color:var(--muted)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- SALES SUBMITTED -->
+      <div class="panel" id="panel-sales">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Sales Submitted</div><div class="page-subtitle">Deals closed and submitted by the team</div></div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" onclick="dlCSV('sales')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="btn-text">Export</span></button>
+          <button class="btn btn-danger" onclick="clearSalesData()"><span class="btn-text">Clear All</span></button>
+        </div></div>
+        <div class="content">
+          <div class="kpi-grid" id="sales-kpis"></div>
+          <div class="tw"><div class="th"><div class="tt">All Sales</div><div class="filters">
+            <select class="fsel" id="slsf-rep" onchange="renderSalesAdmin()"><option value="">All Reps</option></select>
+            <select class="fsel" id="slsf-nature" onchange="renderSalesAdmin()"><option value="">All Types</option><option>White Labeled</option><option>IP</option></select>
+          </div></div>
+          <div class="tscroll"><table><thead><tr><th>Date</th><th>Client</th><th>Client POC</th><th>POC Phone</th><th>Nature</th><th>Gross Amount</th><th>Probability</th><th>Expected Value</th><th>Submitted By</th><th>Remarks</th></tr></thead><tbody id="sales-table"></tbody></table></div></div>
+        </div>
+      </div>
+
+    </div><!-- /admin-view -->
+
+    <!-- MEMBER VIEW -->
+    <div id="member-view" style="display:none">
+
+      <!-- OPPORTUNITY FORM -->
+      <div id="member-opportunity" style="display:block">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Submit Opportunity</div><div class="page-subtitle">Pipeline deal for manager review</div></div>
+        <div class="topbar-actions"><button class="btn btn-outline" id="admin-back-btn-opp" style="display:none" onclick="adminBackToDashboard()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg><span class="btn-text">Dashboard</span></button></div></div>
+        <div style="padding:16px;max-width:640px">
+          <div class="success-toast" id="successToast"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Opportunity submitted! Your manager will review it shortly.</div>
+          <div class="fc">
+            <div class="fc-title">New Opportunity</div>
+            <div class="fc-sub">Submit a deal you are working on. Admins can see all submissions in the dashboard.</div>
+            <div class="form-row full"><div class="fg"><label>Sales Entity *</label>
+              <select id="f-entity">
+                <option value="">Select entity…</option>
+                <option value="Trinity Gaming">Trinity Gaming</option>
+                <option value="Max Level">Max Level</option>
+              </select>
+            </div></div>
+            <div class="form-row"><div class="fg"><label>Deal Name *</label><input type="text" id="f-deal" placeholder="e.g. ERP Implementation"></div><div class="fg"><label>Client / Company *</label><input type="text" id="f-client" placeholder="e.g. Tata Consultancy"></div></div>
+            <div class="form-row"><div class="fg"><label>Deal Value (Rs.) *</label><input type="number" id="f-value" placeholder="e.g. 2500000" min="0" inputmode="numeric"></div><div class="fg"><label>Stage *</label><select id="f-stage"><option value="">Select stage…</option><option>Prospecting</option><option>Qualification</option><option>Proposal</option><option>Negotiation</option></select></div></div>
+            <div class="form-row"><div class="fg"><label>Expected Close Date *</label><input type="date" id="f-close"></div><div class="fg"><label>Probability (%)</label><input type="number" id="f-prob" placeholder="e.g. 60" min="0" max="100" inputmode="numeric"></div></div>
+            <div class="form-row"><div class="fg"><label>Priority</label><select id="f-priority"><option>Medium</option><option>High</option><option>Low</option></select></div><div class="fg"><label>Nature of Service *</label><select id="f-product" onchange="toggleProductOther()"><option value="">Select service…</option><option>Influencer Marketing</option><option>Event and Experiential Job</option><option>Studios Work</option><option>Consultancy</option><option>Others (Please Specify)</option></select></div></div>
+            <div class="form-row full" id="f-product-other-row" style="display:none;margin-top:-4px"><div class="fg"><label>Please specify *</label><input type="text" id="f-product-other" placeholder="Describe the nature of service…"></div></div>
+            <div class="form-row full"><div class="fg"><label>Client Contact</label><input type="text" id="f-contact" placeholder="e.g. Rajesh Kumar, VP IT"></div></div>
+            <div class="form-row full"><div class="fg"><label>Notes / Key Details</label><textarea id="f-notes" placeholder="Context, next steps, blockers…"></textarea></div></div>
+            <div class="fdivider"></div>
+            <button class="btn-submit" onclick="submitForm()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Submit Opportunity</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDIT OPPORTUNITY -->
+      <div id="member-editopportunity" style="display:none">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Edit Opportunity</div><div class="page-subtitle">Update details of a submitted opportunity</div></div>
+        <div class="topbar-actions"><button class="btn btn-outline" id="admin-back-btn-edit" style="display:none" onclick="adminBackToDashboard()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg><span class="btn-text">Dashboard</span></button></div></div>
+        <div style="padding:16px;max-width:640px">
+
+          <div class="success-toast" id="editOppToast">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Opportunity updated successfully!
+          </div>
+
+          <!-- Selector card -->
+          <div class="fc" style="margin-bottom:14px">
+            <div class="fc-title" style="font-size:15px;margin-bottom:4px">Select Opportunity</div>
+            <div class="fc-sub" style="margin-bottom:14px">Choose one of your submitted opportunities to edit.</div>
+            <div class="fg">
+              <label>Your Open Opportunities</label>
+              <select id="eo-select" onchange="loadOpportunityForEdit()">
+                <option value="">Choose an opportunity…</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Edit form (hidden until deal selected) -->
+          <div class="fc" id="eo-form" style="display:none">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+              <div>
+                <div class="fc-title" style="font-size:15px;margin-bottom:2px">Edit Details</div>
+                <div style="font-size:12px;color:var(--muted)">Changes are saved immediately and visible to admins.</div>
+              </div>
+              <span class="badge badge-blue" id="eo-id-badge">—</span>
+            </div>
+
+            <div class="form-row"><div class="fg"><label>Deal Name *</label><input type="text" id="eo-deal" placeholder="e.g. ERP Implementation"></div><div class="fg"><label>Client / Company *</label><input type="text" id="eo-client" placeholder="e.g. Tata Consultancy"></div></div>
+            <div class="form-row"><div class="fg"><label>Deal Value (Rs.) *</label><input type="number" id="eo-value" placeholder="e.g. 2500000" min="0" inputmode="numeric"></div><div class="fg"><label>Stage *</label>
+              <select id="eo-stage">
+                <option value="">Select stage…</option>
+                <option>Prospecting</option><option>Qualification</option><option>Proposal</option><option>Negotiation</option>
+              </select>
+            </div></div>
+            <div class="form-row"><div class="fg"><label>Expected Close Date *</label><input type="date" id="eo-close"></div><div class="fg"><label>Probability (%)</label><input type="number" id="eo-prob" placeholder="e.g. 60" min="0" max="100" inputmode="numeric"></div></div>
+            <div class="form-row">
+              <div class="fg"><label>Priority</label>
+                <select id="eo-priority"><option>Medium</option><option>High</option><option>Low</option></select>
+              </div>
+              <div class="fg"><label>Nature of Service</label>
+                <select id="eo-product" onchange="toggleEditProductOther()">
+                  <option value="">Select service…</option>
+                  <option>Influencer Marketing</option>
+                  <option>Event and Experiential Job</option>
+                  <option>Studios Work</option>
+                  <option>Consultancy</option>
+                  <option>Others (Please Specify)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row full" id="eo-product-other-row" style="display:none;margin-top:-4px">
+              <div class="fg"><label>Please specify *</label><input type="text" id="eo-product-other" placeholder="Describe the nature of service…"></div>
+            </div>
+            <div class="form-row full"><div class="fg"><label>Client Contact</label><input type="text" id="eo-contact" placeholder="e.g. Rajesh Kumar, VP IT"></div></div>
+            <div class="form-row full"><div class="fg"><label>Notes / Key Details</label><textarea id="eo-notes" placeholder="Context, next steps, blockers…"></textarea></div></div>
+
+            <div class="fdivider"></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn-submit" onclick="saveEditedOpportunity()" style="flex:1">
+                <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Changes
+              </button>
+              <button class="btn btn-danger" onclick="cancelEditOpportunity()" style="min-height:48px;padding:0 20px">
+                Cancel
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+            <!-- CLOSURE -->
+      <div id="member-closure" style="display:none">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Closure</div><div class="page-subtitle">Mark an opportunity as Won or Lost</div></div>
+        <div class="topbar-actions"><button class="btn btn-outline" id="admin-back-btn-closure" style="display:none" onclick="adminBackToDashboard()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg><span class="btn-text">Dashboard</span></button></div></div>
+        <div style="padding:16px;max-width:640px">
+
+          <!-- Won toast -->
+          <div id="closureWonToast" style="display:none;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.35);border-radius:14px;padding:28px 24px;margin-bottom:20px;text-align:center;animation:fadeIn .3s ease">
+            <div style="font-size:48px;margin-bottom:12px">&#127881;</div>
+            <div style="font-size:22px;font-weight:600;color:#4ADE80;margin-bottom:6px">Congratulations!</div>
+            <div style="font-size:14px;color:var(--muted);line-height:1.6">You have closed the deal. Keep up the outstanding work — the team is proud of you!</div>
+            <div style="margin-top:16px;font-size:13px;color:#4ADE80;font-weight:500" id="wonDealName"></div>
+          </div>
+
+          <!-- Lost toast -->
+          <div id="closureLostToast" style="display:none;background:rgba(100,116,139,.1);border:1px solid rgba(100,116,139,.3);border-radius:14px;padding:28px 24px;margin-bottom:20px;text-align:center;animation:fadeIn .3s ease">
+            <div style="font-size:48px;margin-bottom:12px">&#128170;</div>
+            <div style="font-size:20px;font-weight:600;color:var(--text);margin-bottom:6px">Better luck next time!</div>
+            <div style="font-size:14px;color:var(--muted);line-height:1.6">Every loss is a lesson. Analyse what happened, adjust your approach, and come back stronger.</div>
+            <div style="margin-top:16px;font-size:13px;color:var(--muted);font-weight:500" id="lostDealName"></div>
+          </div>
+
+          <div class="fc" id="closureForm">
+            <div class="fc-title">Mark Deal Closure</div>
+            <div class="fc-sub">Select an open opportunity and record its final outcome. This updates the pipeline and notifies your admin.</div>
+
+            <div class="form-row full">
+              <div class="fg">
+                <label>Select Opportunity *</label>
+                <select id="cl-deal" onchange="onClosureDealChange()"><option value="">Choose an open opportunity…</option></select>
+              </div>
+            </div>
+
+            <!-- Deal preview card -->
+            <div id="cl-preview" style="display:none;background:var(--navy3);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:4px">
+              <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px">Deal Details</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px">
+                <div><span style="color:var(--muted)">Client: </span><span id="clp-client" style="font-weight:500"></span></div>
+                <div><span style="color:var(--muted)">Stage: </span><span id="clp-stage" style="font-weight:500"></span></div>
+                <div><span style="color:var(--muted)">Value: </span><span id="clp-value" style="font-weight:600;color:#6EA4F5"></span></div>
+                <div><span style="color:var(--muted)">Close Date: </span><span id="clp-close" style="font-weight:500"></span></div>
+              </div>
+            </div>
+
+            <div class="form-row full" style="margin-top:14px">
+              <div class="fg">
+                <label>Outcome *</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px">
+                  <label id="cl-won-card" style="cursor:pointer">
+                    <input type="radio" name="cl-outcome" value="Won" style="display:none" onchange="updateClosureCard()">
+                    <div class="closure-option" id="cl-won-opt" style="border:2px solid var(--border);border-radius:12px;padding:20px;text-align:center;transition:all .2s;background:var(--navy3)">
+                      <div style="font-size:28px;margin-bottom:8px">&#127881;</div>
+                      <div style="font-size:14px;font-weight:600;color:var(--text)">Won</div>
+                      <div style="font-size:11px;color:var(--muted);margin-top:3px">Deal closed successfully</div>
+                    </div>
+                  </label>
+                  <label id="cl-lost-card" style="cursor:pointer">
+                    <input type="radio" name="cl-outcome" value="Lost" style="display:none" onchange="updateClosureCard()">
+                    <div class="closure-option" id="cl-lost-opt" style="border:2px solid var(--border);border-radius:12px;padding:20px;text-align:center;transition:all .2s;background:var(--navy3)">
+                      <div style="font-size:28px;margin-bottom:8px">&#128219;</div>
+                      <div style="font-size:14px;font-weight:600;color:var(--text)">Lost</div>
+                      <div style="font-size:11px;color:var(--muted);margin-top:3px">Did not close this time</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="fg"><label>Closure Notes</label><textarea id="cl-notes" placeholder="Reason for outcome, learnings, next steps…"></textarea></div>
+            </div>
+
+            <div class="fdivider"></div>
+            <button class="btn-submit" id="cl-submit-btn" onclick="submitClosure()">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Submit Closure
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- MY CLOSED SALES -->
+      <div id="member-mysales" style="display:none">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">My Closed Sales</div><div class="page-subtitle">Sales you have submitted</div></div>
+        <div class="topbar-actions"><button class="btn btn-outline" id="admin-back-btn-mysales" style="display:none" onclick="adminBackToDashboard()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg><span class="btn-text">Dashboard</span></button><button class="btn btn-outline" onclick="dlMySalesCSV()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="btn-text">Export</span></button></div></div>
+        <div style="padding:16px">
+          <div class="stat-row" id="mysales-stats"></div>
+          <div class="tw">
+            <div class="th"><div class="tt">My Submissions</div><div class="filters">
+              <select class="fsel" id="mysf-nature" onchange="renderMySales()"><option value="">All Types</option><option>White Labeled</option><option>IP</option></select>
+            </div></div>
+            <div class="tscroll"><table><thead><tr><th>Date</th><th>Client</th><th>Client POC</th><th>POC Phone</th><th>Nature</th><th>Gross Amount</th><th>Probability</th><th>Expected Value</th><th>Remarks</th></tr></thead><tbody id="mysales-table"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REMINDERS -->
+      <div id="member-reminders" style="display:none">
+        <div class="topbar"><div class="topbar-left"><div class="page-title">Reminders</div><div class="page-subtitle">Open leads needing follow-up</div></div>
+        <div class="topbar-actions"><button class="btn btn-outline" id="admin-back-btn-reminders" style="display:none" onclick="adminBackToDashboard()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg><span class="btn-text">Dashboard</span></button><button class="btn btn-outline" onclick="checkAllReminders()"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Refresh</button></div></div>
+        <div style="padding:16px;max-width:660px">
+          <div class="notif-banner" id="notif-permission-banner" style="display:none">
+            <div class="notif-banner-text"><strong>Enable browser notifications</strong> — get automatic reminders even when the app is not open.</div>
+            <button class="btn btn-primary" onclick="requestNotifPermission()">Enable</button>
+          </div>
+          <div id="reminder-list"></div>
+        </div>
+      </div>
+
+    </div><!-- /member-view -->
+  </div><!-- /main -->
+
+  <div id="bottom-nav">
+    <button class="bnav-item active" onclick="switchTab('overview')" id="bnav-overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="bnav-label">Overview</span></button>
+    <button class="bnav-item" onclick="switchTab('pipeline')" id="bnav-pipeline"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h8"/></svg><span class="bnav-label">Pipeline</span></button>
+    <button class="bnav-item" onclick="switchTab('submissions')" id="bnav-submissions"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="bnav-label">Submitted</span><span class="bnav-dot" id="bnav-dot"></span></button>
+    <button class="bnav-item" onclick="switchTab('reps')" id="bnav-reps"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="bnav-label">Reps</span></button>
+    <button class="bnav-item" onclick="openSidebar()"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg><span class="bnav-label">More</span></button>
+  </div>
+</div><!-- /app -->
+
+<!-- ══ ADD USER MODAL ══ -->
+<div class="modal-backdrop" id="addModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAddModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-title">Add New User</div>
+    <div class="modal-sub">New users can log in immediately. Add an email to enable 2FA.</div>
+    <div class="modal-err" id="addErr"></div>
+    <div class="modal-row"><div class="mg"><label>Display Name *</label><input type="text" id="mu-name" placeholder="e.g. Vikram Singh" autocorrect="off"></div><div class="mg"><label>Initials *</label><input type="text" id="mu-ini" placeholder="VS" maxlength="3" style="text-transform:uppercase"></div></div>
+    <div class="modal-row"><div class="mg"><label>Username *</label><input type="text" id="mu-user" placeholder="e.g. vikram" autocapitalize="none" autocorrect="off"></div><div class="mg"><label>Role *</label><select id="mu-role"><option value="member">Member — form only</option><option value="admin">Admin — full dashboard</option></select></div></div>
+    <div class="modal-row" style="grid-template-columns:1fr"><div class="mg"><label>Email Address</label><input type="email" id="mu-email" placeholder="e.g. vikram@company.com" autocapitalize="none"></div></div>
+    <div class="modal-row"><div class="mg"><label>Password *</label><input type="password" id="mu-pw" placeholder="Min. 6 characters" autocomplete="new-password"></div><div class="mg"><label>Confirm Password *</label><input type="password" id="mu-pw2" placeholder="Repeat password" autocomplete="new-password"></div></div>
+    <div class="toggle-row" style="padding:14px 0 0">
+      <div class="toggle-info">
+        <div class="toggle-label">Enable Two-Factor Authentication</div>
+        <div class="toggle-desc">User must verify a 6-digit code sent to their email on each login</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="mu-2fa"><span class="toggle-slider"></span></label>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeAddModal()">Cancel</button><button class="btn btn-primary" onclick="saveNewUser()">Add User</button></div>
+  </div>
+</div>
+
+<!-- ══ EDIT USER MODAL ══ -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeEditModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-title">Edit User</div>
+    <div class="modal-sub">Leave password blank to keep the current one.</div>
+    <div class="modal-err" id="editErr"></div>
+    <input type="hidden" id="eu-orig">
+    <div class="modal-row"><div class="mg"><label>Display Name *</label><input type="text" id="eu-name" autocorrect="off"></div><div class="mg"><label>Initials *</label><input type="text" id="eu-ini" maxlength="3" style="text-transform:uppercase"></div></div>
+    <div class="modal-row"><div class="mg"><label>Username *</label><input type="text" id="eu-user" autocapitalize="none" autocorrect="off"></div><div class="mg"><label>Role *</label><select id="eu-role"><option value="member">Member — form only</option><option value="admin">Admin — full dashboard</option></select></div></div>
+    <div class="modal-row" style="grid-template-columns:1fr"><div class="mg"><label>Email Address</label><input type="email" id="eu-email" placeholder="e.g. user@company.com" autocapitalize="none"></div></div>
+    <div class="modal-row"><div class="mg"><label>New Password</label><input type="password" id="eu-pw" placeholder="Leave blank to keep" autocomplete="new-password"></div><div class="mg"><label>Confirm New Password</label><input type="password" id="eu-pw2" placeholder="Repeat new password" autocomplete="new-password"></div></div>
+    <div class="toggle-row" style="padding:14px 0 0">
+      <div class="toggle-info">
+        <div class="toggle-label">Two-Factor Authentication</div>
+        <div class="toggle-desc">Requires email to be set above</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="eu-2fa"><span class="toggle-slider"></span></label>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeEditModal()">Cancel</button><button class="btn btn-primary" onclick="saveEditUser()">Save Changes</button></div>
+  </div>
+</div>
+
+<!-- ══ PROFILE & SECURITY MODAL ══ -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProfileModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-title">Profile &amp; Security</div>
+    <div class="modal-sub" id="profileSub">Manage your account settings and security options.</div>
+    <div class="modal-err" id="profileErr"></div>
+    <div class="modal-ok" id="profileOk"></div>
+
+    <!-- Profile info section -->
+    <div style="background:var(--navy3);border-radius:10px;padding:14px;margin-bottom:18px;display:flex;align-items:center;gap:12px">
+      <div style="width:42px;height:42px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex-shrink:0" id="profileAvatar">A</div>
+      <div><div style="font-size:14px;font-weight:600" id="profileName">Admin</div><div style="font-size:12px;color:var(--muted)" id="profileUsername">@admin</div><div style="font-size:12px;color:var(--muted);margin-top:2px" id="profileEmail">No email set</div></div>
+    </div>
+
+    <!-- Change password -->
+    <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px">Change Password</div>
+    <div class="modal-row" style="grid-template-columns:1fr;margin-bottom:10px">
+      <div class="mg"><label>Current Password *</label><input type="password" id="cp-current" placeholder="Your current password" autocomplete="current-password"></div>
+    </div>
+    <div class="modal-row">
+      <div class="mg"><label>New Password *</label><input type="password" id="cp-new" placeholder="Min. 6 characters" autocomplete="new-password"></div>
+      <div class="mg"><label>Confirm New *</label><input type="password" id="cp-confirm" placeholder="Repeat new password" autocomplete="new-password"></div>
+    </div>
+    <button class="btn btn-outline" style="width:100%;justify-content:center;margin-bottom:20px" onclick="changePassword()">Update Password</button>
+
+    <!-- 2FA section -->
+    <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px">Two-Factor Authentication</div>
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-label">Enable 2FA for my account</div>
+        <div class="toggle-desc" id="my2faDesc">Requires email on your account</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="my-2fa" onchange="toggleMy2FA()"><span class="toggle-slider"></span></label>
+    </div>
+
+    <!-- Email section -->
+    <div style="margin-top:16px">
+      <div class="mg" style="margin-bottom:10px"><label>My Email Address</label><input type="email" id="my-email" placeholder="your@email.com" autocapitalize="none"></div>
+      <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="saveMyEmail()">Save Email Address</button>
+    </div>
+
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeProfileModal()">Close</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+// ── BUILT-IN USERS ────────────────────────────────────────────────────────
+const DEFAULT_USERS = {
+  admin1:  {password:'Sales2026',role:'admin', displayName:'Admin One',    initials:'A1'},
+  admin2:  {password:'Sales2026',role:'admin', displayName:'Admin Two',    initials:'A2'},
+  manager: {password:'Sales2026',role:'admin', displayName:'Sales Manager',initials:'SM'},
+  arjun:   {password:'Sales2026',role:'member',displayName:'Arjun Sharma', initials:'AS'},
+  priya:   {password:'Sales2026',role:'member',displayName:'Priya Mehta',  initials:'PM'},
+  rohan:   {password:'Sales2026',role:'member',displayName:'Rohan Verma',  initials:'RV'},
+  kavita:  {password:'Sales2026',role:'member',displayName:'Kavita Nair',  initials:'KN'},
+  sanjay:  {password:'Sales2026',role:'member',displayName:'Sanjay Patel', initials:'SP'},
+  neha:    {password:'Sales2026',role:'member',displayName:'Neha Gupta',   initials:'NG'},
+};
+
+// ── STORAGE HELPERS ───────────────────────────────────────────────────────
+function getCustomUsers(){try{return JSON.parse(localStorage.getItem('sd_users')||'{}');}catch(e){return {};}}
+function saveCustomUsers(o){localStorage.setItem('sd_users',JSON.stringify(o));}
+function getDeletedBuiltins(){try{return JSON.parse(localStorage.getItem('sd_deleted')||'[]');}catch(e){return [];}}
+function getUserExtras(){try{return JSON.parse(localStorage.getItem('sd_extras')||'{}');}catch(e){return {};}}
+function saveUserExtras(o){localStorage.setItem('sd_extras',JSON.stringify(o));}
+function getEmailJSConfig(){try{return JSON.parse(localStorage.getItem('sd_emailjs')||'null');}catch(e){return null;}}
+function saveEmailJSConfig_(){localStorage.setItem('sd_emailjs',JSON.stringify({serviceId:document.getElementById('ejs-service').value.trim(),templateId:document.getElementById('ejs-template').value.trim(),publicKey:document.getElementById('ejs-pubkey').value.trim()}));}
+
+function getAllUsers(){
+  const deleted=getDeletedBuiltins(),base={};
+  for(const [k,v] of Object.entries(DEFAULT_USERS)){
+    if(!deleted.includes(k)) base[k]={...v,builtin:true};
+  }
+  for(const [k,v] of Object.entries(getCustomUsers())) base[k]={...v,builtin:false};
+  // Merge extras (email, twoFA)
+  const extras=getUserExtras();
+  for(const k of Object.keys(base)){
+    if(extras[k]) base[k]={...base[k],...extras[k]};
+  }
+  return base;
+}
+
+function getUserExtra(uname){return getUserExtras()[uname]||{};}
+function setUserExtra(uname,fields){
+  const extras=getUserExtras();
+  extras[uname]={...getUserExtra(uname),...fields};
+  saveUserExtras(extras);
+}
+
+// ── STATIC DATA ───────────────────────────────────────────────────────────
+const DEALS=[
+  {id:'D001',name:'ERP Implementation',client:'Tata Consultancy',rep:'Arjun Sharma',stage:'Negotiation',open:'2026-01-10',close:'2026-04-15',value:2500000,prob:75,priority:'High',notes:'Key account',status:'Active'},
+  {id:'D002',name:'Cloud Migration',client:'Infosys Ltd',rep:'Priya Mehta',stage:'Proposal',open:'2026-01-20',close:'2026-05-30',value:1800000,prob:50,priority:'High',notes:'RFP submitted',status:'Active'},
+  {id:'D003',name:'Data Analytics Suite',client:'Wipro Tech',rep:'Rohan Verma',stage:'Qualification',open:'2026-02-01',close:'2026-06-20',value:950000,prob:30,priority:'Medium',notes:'Needs exec sponsor',status:'Active'},
+  {id:'D004',name:'Cybersecurity Audit',client:'HCL Systems',rep:'Kavita Nair',stage:'Closed Won',open:'2025-11-05',close:'2026-02-28',value:750000,prob:100,priority:'High',notes:'Contract signed',status:'Won'},
+  {id:'D005',name:'CRM Rollout',client:'Reliance Digital',rep:'Sanjay Patel',stage:'Prospecting',open:'2026-02-15',close:'2026-07-10',value:1200000,prob:20,priority:'Medium',notes:'Initial meeting done',status:'Active'},
+  {id:'D006',name:'HR Software',client:'Mahindra IT',rep:'Neha Gupta',stage:'Proposal',open:'2026-01-28',close:'2026-05-01',value:680000,prob:55,priority:'Medium',notes:'Demo scheduled',status:'Active'},
+  {id:'D007',name:'AI Chatbot',client:'Bajaj Finserv',rep:'Arjun Sharma',stage:'Negotiation',open:'2025-12-12',close:'2026-03-31',value:2100000,prob:80,priority:'High',notes:'Legal review',status:'Active'},
+  {id:'D008',name:'Network Upgrade',client:'HDFC Securities',rep:'Priya Mehta',stage:'Closed Lost',open:'2025-10-01',close:'2026-01-31',value:900000,prob:0,priority:'Low',notes:'Lost to competitor',status:'Lost'},
+  {id:'D009',name:'BI Dashboard',client:'ICICI Bank',rep:'Rohan Verma',stage:'Proposal',open:'2026-02-20',close:'2026-06-15',value:1350000,prob:45,priority:'High',notes:'Strong interest',status:'Active'},
+  {id:'D010',name:'DevOps Platform',client:'Axis Capital',rep:'Kavita Nair',stage:'Qualification',open:'2026-03-01',close:'2026-07-20',value:820000,prob:35,priority:'Medium',notes:'Needs POC',status:'Active'},
+];
+const REPS=[
+  {name:'Arjun Sharma',region:'North',won:8,lost:2,ytd:3230000,target:12000000,pipeline:4600000,calls:142,monthly:[980000,1050000,1200000]},
+  {name:'Priya Mehta',region:'West',won:6,lost:3,ytd:2470000,target:9500000,pipeline:2700000,calls:118,monthly:[750000,820000,900000]},
+  {name:'Rohan Verma',region:'South',won:5,lost:4,ytd:2020000,target:8000000,pipeline:2170000,calls:95,monthly:[620000,680000,720000]},
+  {name:'Kavita Nair',region:'East',won:7,lost:1,ytd:2870000,target:10000000,pipeline:3170000,calls:134,monthly:[850000,920000,1100000]},
+  {name:'Sanjay Patel',region:'North',won:4,lost:3,ytd:1730000,target:7500000,pipeline:1950000,calls:87,monthly:[500000,580000,650000]},
+  {name:'Neha Gupta',region:'West',won:5,lost:2,ytd:2260000,target:8500000,pipeline:2580000,calls:110,monthly:[700000,750000,810000]},
+];
+const PRODS=[
+  {name:'Influencer Marketing',cat:'Marketing',units:18,price:95000,target:2000000,margin:0.58,topRep:'Arjun Sharma'},
+  {name:'Event & Experiential',cat:'Events',units:12,price:185000,target:2500000,margin:0.45,topRep:'Priya Mehta'},
+  {name:'Studios Work',cat:'Production',units:9,price:120000,target:1200000,margin:0.62,topRep:'Kavita Nair'},
+  {name:'Consultancy',cat:'Advisory',units:15,price:65000,target:1000000,margin:0.70,topRep:'Rohan Verma'},
+  {name:'Others',cat:'Misc',units:5,price:80000,target:500000,margin:0.50,topRep:'Sanjay Patel'},
+];
+
+// ── APP STATE ─────────────────────────────────────────────────────────────
+const fmt=v=>'Rs.'+Math.round(v).toLocaleString('en-IN');
+const pct=v=>Math.round(v*100)+'%';
+const CC=['#2F6FEB','#7C3AED','#16A34A','#D97706','#DC2626','#0891B2','#BE185D','#059669'];
+let CU=null,CD={};
+let otpState={code:null,username:null,expires:null,attempts:0,timerInterval:null};
+const PAGE_LABELS={overview:'Overview',pipeline:'Pipeline',revenue:'Revenue',reps:'Reps',products:'Products',submissions:'Submissions',users:'Users',emailconfig:'Email/2FA Setup',opportunity:'Submit Opportunity',editopportunity:'Edit Opportunity',closure:'Closure',mysales:'My Closed Sales',reminders:'Reminders'};
+
+function getSubs(){try{return JSON.parse(localStorage.getItem('sd_subs')||'[]');}catch(e){return [];}}
+function saveSubs(a){localStorage.setItem('sd_subs',JSON.stringify(a));}
+
+// ── EMAILJS ───────────────────────────────────────────────────────────────
+function initEmailJS(){
+  const cfg=getEmailJSConfig();
+  if(cfg&&cfg.publicKey){
+    try{emailjs.init(cfg.publicKey);}catch(e){}
+  }
+}
+initEmailJS();
+
+async function sendOTPEmail(toEmail,toName,otp){
+  const cfg=getEmailJSConfig();
+  if(!cfg||!cfg.serviceId||!cfg.templateId||!cfg.publicKey) throw new Error('EmailJS not configured');
+  emailjs.init(cfg.publicKey);
+  return emailjs.send(cfg.serviceId,cfg.templateId,{
+    to_email:toEmail,to_name:toName,otp_code:otp,app_name:'TriMax Sales Suite'
+  });
+}
+
+// ── LOGIN FLOW ────────────────────────────────────────────────────────────
+document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('loginUser').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('loginPass').focus();});
+
+function showPage(id){
+  document.querySelectorAll('.auth-page').forEach(p=>p.classList.remove('visible'));
+  document.getElementById('app').style.display='none';
+  if(id==='app'){document.getElementById('app').style.display='block';}
+  else{const el=document.getElementById(id);if(el)el.classList.add('visible');}
+}
+
+async function doLogin(){
+  const u=document.getElementById('loginUser').value.trim().toLowerCase();
+  const p=document.getElementById('loginPass').value;
+  const errEl=document.getElementById('loginError');
+  const btn=document.getElementById('loginBtn');
+  const users=getAllUsers();
+  errEl.style.display='none';
+  if(!users[u]||users[u].password!==p){errEl.style.display='block';return;}
+
+  const user=users[u];
+  const extra=getUserExtra(u);
+  const has2FA=extra.twoFA&&extra.email;
+
+  if(has2FA){
+    const cfg=getEmailJSConfig();
+    if(!cfg||!cfg.publicKey){
+      // 2FA enabled but EmailJS not configured — skip 2FA with warning
+      doLoginComplete(u,users[u]);
+      return;
+    }
+    // Generate OTP
+    const otp=String(Math.floor(100000+Math.random()*900000));
+    otpState={code:otp,username:u,expires:Date.now()+5*60*1000,attempts:0,timerInterval:null};
+    btn.textContent='Sending code…';btn.disabled=true;
+    try{
+      await sendOTPEmail(extra.email,user.displayName,otp);
+      document.getElementById('otpEmailDisplay').textContent=maskEmail(extra.email);
+      document.getElementById('otpError').style.display='none';
+      for(let i=0;i<6;i++) document.getElementById('otp'+i).value='';
+      showPage('otp-page');
+      document.getElementById('otp0').focus();
+      startOTPTimer();
+    }catch(err){
+      errEl.textContent='Failed to send OTP. Check Email/2FA Setup or try again.';
+      errEl.style.display='block';
+    }finally{btn.textContent='Sign in';btn.disabled=false;btn.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Sign in';}
+  }else{
+    doLoginComplete(u,user);
+  }
+}
+
+function doLoginComplete(uname,user){
+  CU={username:uname,...user};
+  recordLogin(uname);
+  document.getElementById('sidebarName').textContent=CU.displayName;
+  document.getElementById('sidebarAvatar').textContent=CU.initials;
+  document.getElementById('sidebarRole').textContent=CU.role==='admin'?'Administrator':'Sales Rep';
+  showPage('app');
+  if(CU.role==='admin'){
+    document.getElementById('admin-nav').style.display='block';
+    document.getElementById('member-nav').style.display='none';
+    document.getElementById('admin-view').style.display='block';
+    document.getElementById('member-view').style.display='none';
+    document.getElementById('bottom-nav').style.display='flex';
+    // Hide all admin back-to-dashboard buttons initially
+    document.querySelectorAll('[id^="admin-back-btn-"]').forEach(b=>b.style.display='none');
+    initAdmin();
+  }else{
+    document.getElementById('admin-nav').style.display='none';
+    document.getElementById('member-nav').style.display='block';
+    document.getElementById('admin-view').style.display='none';
+    document.getElementById('member-view').style.display='block';
+    document.getElementById('bottom-nav').style.display='none';
+    setTimeout(startReminderLoop, 800);
+  }
+  document.getElementById('mob-page-label').textContent='Overview';
+}
+
+// ── OTP FLOW ──────────────────────────────────────────────────────────────
+function maskEmail(email){
+  const [user,domain]=email.split('@');
+  if(!domain) return email;
+  const masked=user.length>2?user[0]+'*'.repeat(user.length-2)+user[user.length-1]:user[0]+'*';
+  return masked+'@'+domain;
+}
+
+function otpInput(idx){
+  const val=document.getElementById('otp'+idx).value.replace(/\D/g,'');
+  document.getElementById('otp'+idx).value=val.slice(-1);
+  if(val&&idx<5) document.getElementById('otp'+(idx+1)).focus();
+  // Auto-verify when all filled
+  const full=[0,1,2,3,4,5].every(i=>document.getElementById('otp'+i).value);
+  if(full) verifyOTP();
+}
+
+function otpKey(e,idx){
+  if(e.key==='Backspace'&&!document.getElementById('otp'+idx).value&&idx>0){
+    document.getElementById('otp'+(idx-1)).focus();
+  }
+}
+
+function verifyOTP(){
+  const entered=[0,1,2,3,4,5].map(i=>document.getElementById('otp'+i).value).join('');
+  const errEl=document.getElementById('otpError');
+  errEl.style.display='none';
+  if(entered.length<6){errEl.textContent='Please enter the full 6-digit code.';errEl.style.display='block';return;}
+  if(Date.now()>otpState.expires){errEl.textContent='Code expired. Please request a new one.';errEl.style.display='block';return;}
+  otpState.attempts++;
+  if(entered===otpState.code){
+    clearInterval(otpState.timerInterval);
+    const users=getAllUsers();
+    doLoginComplete(otpState.username,users[otpState.username]);
+    otpState={code:null,username:null,expires:null,attempts:0,timerInterval:null};
+  }else{
+    if(otpState.attempts>=3){
+      errEl.textContent='Too many incorrect attempts. Please log in again.';errEl.style.display='block';
+      clearInterval(otpState.timerInterval);
+      setTimeout(backToLogin,2000);
+    }else{
+      errEl.textContent='Incorrect code. '+(3-otpState.attempts)+' attempt(s) remaining.';errEl.style.display='block';
+      for(let i=0;i<6;i++) document.getElementById('otp'+i).value='';
+      document.getElementById('otp0').focus();
+    }
+  }
+}
+
+async function resendOTP(){
+  const btn=document.getElementById('resendBtn');
+  btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const otp=String(Math.floor(100000+Math.random()*900000));
+    otpState.code=otp;otpState.expires=Date.now()+5*60*1000;otpState.attempts=0;
+    const users=getAllUsers();const user=users[otpState.username];const extra=getUserExtra(otpState.username);
+    await sendOTPEmail(extra.email,user.displayName,otp);
+    clearInterval(otpState.timerInterval);startOTPTimer();
+    document.getElementById('otpError').style.display='none';
+    for(let i=0;i<6;i++) document.getElementById('otp'+i).value='';
+    document.getElementById('otp0').focus();
+  }catch(err){
+    document.getElementById('otpError').textContent='Failed to resend. Please try again.';
+    document.getElementById('otpError').style.display='block';
+  }
+  setTimeout(()=>{btn.disabled=false;btn.textContent='Resend code';},30000);
+}
+
+function startOTPTimer(){
+  clearInterval(otpState.timerInterval);
+  function tick(){
+    const rem=Math.max(0,otpState.expires-Date.now());
+    const m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);
+    const el=document.getElementById('otpTimer');
+    el.textContent='Expires in '+m+':'+(s<10?'0':'')+s;
+    el.className='otp-timer'+(rem<60000?' urgent':'');
+    if(rem<=0){clearInterval(otpState.timerInterval);el.textContent='Code expired.';}
+  }
+  tick();otpState.timerInterval=setInterval(tick,1000);
+}
+
+function backToLogin(){
+  clearInterval(otpState.timerInterval);
+  otpState={code:null,username:null,expires:null,attempts:0,timerInterval:null};
+  showPage('login-page');
+  document.getElementById('loginPass').value='';
+  document.getElementById('otpError').style.display='none';
+}
+
+function doLogout(){
+  CU=null;CD={};
+  clearInterval(otpState.timerInterval);
+  showPage('login-page');
+  closeSidebar();
+  document.getElementById('loginUser').value='';document.getElementById('loginPass').value='';
+  // Ensure both views reset cleanly
+  document.getElementById('admin-view').style.display='block';
+  document.getElementById('member-view').style.display='none';
+  document.querySelectorAll('[id^="admin-back-btn-"]').forEach(b=>{if(b)b.style.display='none';});
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('nav-overview').classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-overview').classList.add('active');
+  document.querySelectorAll('.bnav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('bnav-overview').classList.add('active');
+}
+
+// ── SIDEBAR / NAV ─────────────────────────────────────────────────────────
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebar-overlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('open');document.body.style.overflow='';}
+
+function switchTab(id){
+  closeSidebar();
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  const nel=document.getElementById('nav-'+id);if(nel)nel.classList.add('active');
+  const bnel=document.getElementById('bnav-'+id);if(bnel)bnel.classList.add('active');
+  document.getElementById('mob-page-label').textContent=PAGE_LABELS[id]||'';
+  window.scrollTo(0,0);
+  if(id==='pipeline') renderPipeline();
+  if(id==='revenue'&&!CD.rev){drawRevChart();CD.rev=true;renderRevTable();}
+  if(id==='reps'&&!CD.reps){drawRepCharts();CD.reps=true;renderRepTable();}
+  if(id==='products'&&!CD.prods){drawProdCharts();CD.prods=true;renderProdTable();}
+  if(id==='submissions') renderSubs();
+  if(id==='sales') renderSalesAdmin();
+  if(id==='users') renderUsers();
+  if(id==='emailconfig') loadEmailConfig();
+}
+
+// ── ADMIN INIT ────────────────────────────────────────────────────────────
+function initAdmin(){
+  updateBadge();
+  renderOvKPIs();renderPipeKPIs();renderRevKPIs();renderRepKPIs();renderProdKPIs();renderSubKPIs();
+  renderPipeline();renderRecentSubs();updateSalesBadge();
+  setTimeout(()=>{drawOvCharts();},120);
+}
+
+// ── OVERVIEW ──────────────────────────────────────────────────────────────
+function renderOvKPIs(){
+  const act=DEALS.filter(d=>d.status==='Active'),won=DEALS.filter(d=>d.status==='Won');
+  kpis('ov-kpis',[
+    ['Active Pipeline',fmt(act.reduce((s,d)=>s+d.value,0)),'blue'],
+    ['Weighted Value',fmt(act.reduce((s,d)=>s+d.value*d.prob/100,0)),'purple'],
+    ['YTD Revenue',fmt(REPS.reduce((s,r)=>s+r.ytd,0)),'green'],
+    ['Won Revenue',fmt(won.reduce((s,d)=>s+d.value,0)),'teal'],
+    ['Submissions',getSubs().length,'amber'],
+  ]);
+}
+function drawOvCharts(){
+  const stages=['Prospecting','Qualification','Proposal','Negotiation','Closed Won','Closed Lost'];
+  new Chart(document.getElementById('ov-stage'),{type:'doughnut',data:{labels:stages,datasets:[{data:stages.map(s=>DEALS.filter(d=>d.stage===s).length),backgroundColor:CC,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#94A3B8',font:{size:10},boxWidth:8,padding:6}}}}});
+  const s=[...REPS].sort((a,b)=>b.ytd-a.ytd);
+  new Chart(document.getElementById('ov-attain'),{type:'bar',data:{labels:s.map(r=>r.name.split(' ')[0]),datasets:[{data:s.map(r=>Math.round(r.ytd/r.target*100)),backgroundColor:s.map(r=>{const a=r.ytd/r.target;return a>0.35?'#22C55E':a>0.25?'#F59E0B':'#EF4444'}),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#94A3B8',font:{size:10}},grid:{display:false}},y:{max:100,ticks:{color:'#94A3B8',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(255,255,255,.06)'}}}}});
+}
+function renderRecentSubs(){
+  const s=getSubs().slice(-5).reverse(),el=document.getElementById('recent-subs');
+  el.innerHTML=s.length?s.map(x=>'<tr><td>'+(x.entity?'<span class="badge '+(x.entity==="Trinity Gaming"?'badge-purple':'badge-blue')+'">'+x.entity+'</span>':'—')+'</td><td><strong>'+x.deal+'</strong></td><td>'+x.client+'</td><td>'+x.submittedBy.split(' ')[0]+'</td><td>'+fmt(x.value)+'</td><td>'+stageBadge(x.stage)+'</td></tr>').join(''):'<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--muted)">No submissions yet</td></tr>';
+}
+
+// ── PIPELINE ──────────────────────────────────────────────────────────────
+function renderPipeKPIs(){
+  const act=DEALS.filter(d=>d.status==='Active');
+  kpis('pipe-kpis',[['Active Deals',act.length,'blue'],['Pipeline',fmt(act.reduce((s,d)=>s+d.value,0)),'purple'],['Weighted',fmt(act.reduce((s,d)=>s+d.value*d.prob/100,0)),'teal'],['Won',DEALS.filter(d=>d.status==='Won').length,'green'],['Lost',DEALS.filter(d=>d.status==='Lost').length,'amber']]);
+}
+function renderPipeline(){
+  const sf=document.getElementById('pf-status').value,stf=document.getElementById('pf-stage').value,q=(document.getElementById('pf-q').value||'').toLowerCase();
+  const all=[...DEALS,...getSubs().map(s=>({id:'SUB',name:s.deal,client:s.client,rep:s.submittedBy,stage:s.stage,open:s.date,close:s.closeDate||'—',value:+s.value,prob:+(s.prob||0),priority:s.priority||'Medium',notes:s.notes||'',status:'Active'}))];
+  const fd=all.filter(d=>(!sf||d.status===sf)&&(!stf||d.stage===stf)&&(!q||d.name.toLowerCase().includes(q)||d.client.toLowerCase().includes(q)||d.rep.toLowerCase().includes(q)));
+  document.getElementById('pipe-table').innerHTML=fd.length?fd.map(d=>'<tr><td style="font-family:var(--mono);font-size:10px;color:var(--muted)">'+d.id+'</td><td><strong>'+d.name+'</strong></td><td>'+d.client+'</td><td>'+d.rep.split(' ')[0]+'</td><td>'+stageBadge(d.stage)+'</td><td>'+fmt(d.value)+'</td><td>'+d.prob+'%</td><td style="color:#6EA4F5">'+fmt(d.value*d.prob/100)+'</td><td>'+prioBadge(d.priority)+'</td><td style="font-family:var(--mono);font-size:11px">'+d.close+'</td><td>'+statBadge(d.status)+'</td></tr>').join(''):'<tr><td colspan="11" style="text-align:center;padding:20px;color:var(--muted)">No deals match</td></tr>';
+}
+
+// ── REVENUE ───────────────────────────────────────────────────────────────
+function renderRevKPIs(){const tot=REPS.reduce((s,r)=>s+r.ytd,0),tar=REPS.reduce((s,r)=>s+r.target,0);kpis('rev-kpis',[['YTD Revenue',fmt(tot),'green'],['Target',fmt(tar),'blue'],['Attainment',pct(tot/tar),'teal'],['Best Rep',[...REPS].sort((a,b)=>b.ytd-a.ytd)[0].name.split(' ')[0],'purple'],['Avg Deal',fmt(tot/REPS.reduce((s,r)=>s+r.won,0)),'amber']]);}
+function drawRevChart(){new Chart(document.getElementById('rev-chart'),{type:'bar',data:{labels:REPS.map(r=>r.name.split(' ')[0]),datasets:[{label:'YTD Revenue',data:REPS.map(r=>+(r.ytd/1e6).toFixed(2)),backgroundColor:'#2F6FEB',borderRadius:5,borderSkipped:false},{label:'Target',data:REPS.map(r=>+(r.target/1e6).toFixed(2)),backgroundColor:'rgba(47,111,235,.2)',borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#94A3B8',boxWidth:8,font:{size:11}}}},scales:{x:{ticks:{color:'#94A3B8',font:{size:10}},grid:{display:false}},y:{ticks:{color:'#94A3B8',font:{size:10},callback:v=>'Rs.'+v+'M'},grid:{color:'rgba(255,255,255,.06)'}}}}});}
+function renderRevTable(){document.getElementById('rev-table').innerHTML=REPS.map(r=>{const a=r.ytd/r.target,c=a>0.35?'green':a>0.2?'amber':'red';return '<tr><td><strong>'+r.name+'</strong></td>'+r.monthly.map(m=>'<td>'+fmt(m)+'</td>').join('')+'<td style="color:#4ADE80;font-weight:600">'+fmt(r.ytd)+'</td><td>'+fmt(r.target)+'</td><td><div class="pw"><div class="pf '+c+'" style="width:'+Math.min(Math.round(a*100),100)+'%"></div></div>'+Math.round(a*100)+'%</td></tr>';}).join('');}
+
+// ── REPS ──────────────────────────────────────────────────────────────────
+function renderRepKPIs(){kpis('rep-kpis',[['Total Won',REPS.reduce((s,r)=>s+r.won,0),'green'],['Total Calls',REPS.reduce((s,r)=>s+r.calls,0).toLocaleString(),'blue'],['Avg Win Rate',pct(REPS.reduce((s,r)=>s+r.won/(r.won+r.lost),0)/REPS.length),'teal'],['Top Performer',[...REPS].sort((a,b)=>b.ytd-a.ytd)[0].name.split(' ')[0],'purple']]);}
+function drawRepCharts(){
+  const s=[...REPS].sort((a,b)=>b.ytd-a.ytd);
+  new Chart(document.getElementById('rep-rev'),{type:'bar',data:{labels:s.map(r=>r.name.split(' ')[0]),datasets:[{data:s.map(r=>+(r.ytd/1e6).toFixed(2)),backgroundColor:CC,borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#94A3B8',font:{size:10}},grid:{display:false}},y:{ticks:{color:'#94A3B8',font:{size:10},callback:v=>'Rs.'+v+'M'},grid:{color:'rgba(255,255,255,.06)'}}}}});
+  const w=[...REPS].sort((a,b)=>(b.won/(b.won+b.lost))-(a.won/(a.won+a.lost)));
+  new Chart(document.getElementById('rep-wr'),{type:'bar',data:{labels:w.map(r=>r.name.split(' ')[0]),datasets:[{data:w.map(r=>Math.round(r.won/(r.won+r.lost)*100)),backgroundColor:w.map(r=>{const v=r.won/(r.won+r.lost);return v>0.65?'#22C55E':v>0.5?'#F59E0B':'#EF4444'}),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#94A3B8',font:{size:10}},grid:{display:false}},y:{max:100,ticks:{color:'#94A3B8',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(255,255,255,.06)'}}}}});
+}
+function renderRepTable(){const s=[...REPS].sort((a,b)=>b.ytd-a.ytd);document.getElementById('rep-table').innerHTML=s.map((r,i)=>{const a=r.ytd/r.target,c=a>0.35?'green':a>0.2?'amber':'red';return '<tr><td><strong>#'+(i+1)+'</strong></td><td><strong>'+r.name+'</strong></td><td>'+r.region+'</td><td style="color:#4ADE80">'+r.won+'</td><td style="color:#FCA5A5">'+r.lost+'</td><td>'+pct(r.won/(r.won+r.lost))+'</td><td style="color:#4ADE80;font-weight:600">'+fmt(r.ytd)+'</td><td>'+fmt(r.target)+'</td><td><div class="pw"><div class="pf '+c+'" style="width:'+Math.min(Math.round(a*100),100)+'%"></div></div>'+Math.round(a*100)+'%</td><td>'+r.calls+'</td></tr>';}).join('');}
+
+// ── PRODUCTS ──────────────────────────────────────────────────────────────
+function renderProdKPIs(){const tr=PRODS.reduce((s,p)=>s+p.units*p.price,0),tt=PRODS.reduce((s,p)=>s+p.target,0);kpis('prod-kpis',[['Total Revenue',fmt(tr),'green'],['Target',fmt(tt),'blue'],['Attainment',pct(tr/tt),'teal'],['Avg Margin',pct(PRODS.reduce((s,p)=>s+p.margin,0)/PRODS.length),'purple']]);}
+function drawProdCharts(){
+  new Chart(document.getElementById('prod-rev'),{type:'bar',data:{labels:PRODS.map(p=>p.name.length>12?p.name.slice(0,11)+'…':p.name),datasets:[{data:PRODS.map(p=>+((p.units*p.price)/1e6).toFixed(2)),backgroundColor:CC,borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#94A3B8',font:{size:10},callback:v=>'Rs.'+v+'M'},grid:{color:'rgba(255,255,255,.06)'}},y:{ticks:{color:'#94A3B8',font:{size:10}}}}}});
+  new Chart(document.getElementById('prod-mg'),{type:'bar',data:{labels:PRODS.map(p=>p.name.length>12?p.name.slice(0,11)+'…':p.name),datasets:[{data:PRODS.map(p=>Math.round(p.margin*100)),backgroundColor:PRODS.map(p=>p.margin>0.55?'#22C55E':p.margin>0.42?'#F59E0B':'#EF4444'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#94A3B8',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(255,255,255,.06)'}},y:{ticks:{color:'#94A3B8',font:{size:10}}}}}});
+}
+function renderProdTable(){document.getElementById('prod-table').innerHTML=PRODS.map(p=>{const rev=p.units*p.price,a=rev/p.target,c=a>0.9?'green':a>0.6?'amber':'red';return '<tr><td><strong>'+p.name+'</strong></td><td>'+catBadge(p.cat)+'</td><td>'+p.units+'</td><td>'+fmt(p.price)+'</td><td style="color:#4ADE80;font-weight:600">'+fmt(rev)+'</td><td>'+fmt(p.target)+'</td><td><div class="pw"><div class="pf '+c+'" style="width:'+Math.min(Math.round(a*100),100)+'%"></div></div>'+Math.round(a*100)+'%</td><td>'+pct(p.margin)+'</td><td>'+p.topRep+'</td></tr>';}).join('');}
+
+// ── SUBMISSIONS ───────────────────────────────────────────────────────────
+function renderSubKPIs(){const subs=getSubs(),tv=subs.reduce((s,x)=>s+Number(x.value||0),0);kpis('sub-kpis',[['Total',subs.length,'blue'],['Total Value',fmt(tv),'green'],['Unique Reps',[...new Set(subs.map(s=>s.submittedBy))].length,'purple'],['This Week',subs.filter(s=>(new Date()-new Date(s.date))<7*86400000).length,'amber']]);}
+function renderSubs(){
+  updateBadge();renderSubKPIs();
+  const subs=getSubs(),repSel=document.getElementById('sf-rep'),rv=repSel.value,sf=document.getElementById('sf-stage').value;
+  repSel.innerHTML='<option value="">All Reps</option>'+[...new Set(subs.map(s=>s.submittedBy))].map(r=>'<option'+(r===rv?' selected':'')+'>'+r+'</option>').join('');
+  const fd=subs.filter(s=>(!rv||s.submittedBy===rv)&&(!sf||s.stage===sf));
+  document.getElementById('sub-table').innerHTML=fd.length?[...fd].reverse().map(s=>'<tr><td class="sub-meta">'+s.date+'</td><td>'+(s.entity?'<span class="badge '+(s.entity==="Trinity Gaming"?'badge-purple':'badge-blue')+'">'+s.entity+'</span>':'<span style="color:var(--muted)">—</span>')+'</td><td><strong>'+s.deal+'</strong></td><td>'+s.client+'</td><td>'+s.submittedBy.split(' ')[0]+'</td><td>'+stageBadge(s.stage)+'</td><td style="color:#4ADE80">'+fmt(s.value)+'</td><td>'+(s.prob||'—')+'%</td><td class="sub-meta">'+(s.closeDate||'—')+'</td><td>'+prioBadge(s.priority||'Medium')+'</td><td style="font-size:11px;color:var(--muted);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(s.notes||'—')+'</td></tr>').join(''):'<tr><td colspan="10" style="text-align:center;padding:32px;color:var(--muted)">No submissions yet</td></tr>';
+}
+function updateBadge(){const n=getSubs().length;document.getElementById('sub-badge').textContent=n;const dot=document.getElementById('bnav-dot');if(dot)dot.classList.toggle('show',n>0);}
+function clearSubs(){if(!confirm('Clear all submissions? This cannot be undone.'))return;saveSubs([]);renderSubs();renderRecentSubs();renderOvKPIs();}
+
+// ── MANAGE USERS ──────────────────────────────────────────────────────────
+function renderUsers(){
+  const all=getAllUsers(),list=Object.values(all),roleF=document.getElementById('uf-role').value;
+  const adminCount=list.filter(u=>u.role==='admin').length;
+  const cfg=getEmailJSConfig();
+  document.getElementById('userSetupBanner').style.display=cfg&&cfg.publicKey?'none':'block';
+  const logins=getLastLogins();
+  const activeToday=Object.keys(logins).filter(u=>logins[u]&&(Date.now()-logins[u].ts)<86400000&&all[u]).length;
+  kpis('user-kpis',[
+    ['Total Users',list.length,'blue'],
+    ['Admins',list.filter(u=>u.role==='admin').length,'purple'],
+    ['Members',list.filter(u=>u.role==='member').length,'teal'],
+    ['2FA Active',list.filter(u=>u.twoFA&&u.email).length,'green'],
+    ['Active Today',activeToday,'amber'],
+  ]);
+  const filtered=Object.entries(all).filter(([,u])=>!roleF||u.role===roleF);
+  document.getElementById('user-table').innerHTML=filtered.length?filtered.map(([uname,u])=>{
+    const isYou=CU&&CU.username===uname,isLastAdmin=u.role==='admin'&&adminCount===1,canDel=!isYou&&!isLastAdmin;
+    const has2FA=u.twoFA&&u.email;
+    const tip=canDel?'Delete user':isYou?'Cannot delete yourself':'Last admin';
+    const escapedUname=uname.replace(/"/g,'&quot;');
+    return '<tr id="urow-'+escapedUname+'">'
+      +'<td><strong>'+u.displayName+'</strong>'+(isYou?' <span class="you-badge">You</span>':'')+'</td>'
+      +'<td style="font-family:var(--mono);font-size:11px;color:var(--muted)">'+uname+'</td>'
+      +'<td style="font-size:12px;color:var(--muted)">'+(u.email||'<em style="color:var(--slate)">not set</em>')+'</td>'
+      +'<td><span class="role-pill '+u.role+'">'+(u.role==='admin'?'Admin':'Member')+'</span></td>'
+      +'<td>'+(has2FA?'<span class="twofa-badge on"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>ON</span>':'<span class="twofa-badge off">OFF</span>')+'</td>'
+      +'<td><span class="src-tag '+(u.builtin?'builtin':'custom')+'">'+(u.builtin?'Built-in':'Custom')+'</span></td>'
+      +'<td>'+formatLastLogin(uname)+'</td>'
+      +'<td><div class="user-actions">'
+        +'<button class="icon-btn" data-uname="'+escapedUname+'" data-action="edit" title="Edit user"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>'
+        +'<button class="icon-btn danger" data-uname="'+escapedUname+'" data-action="delete" title="'+tip+'" '+(canDel?'':'disabled')+'><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg></button>'
+      +'</div></td></tr>';
+  }).join(''):'<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">No users match filter</td></tr>';
+
+  // Attach click handlers via event delegation (no inline onclick = no quote escaping issues)
+  const tbody=document.getElementById('user-table');
+  if(tbody){
+    tbody.onclick=function(e){
+      const btn=e.target.closest('button[data-action]');
+      if(!btn||btn.disabled) return;
+      const uname=btn.getAttribute('data-uname');
+      const action=btn.getAttribute('data-action');
+      if(action==='edit') openEditModal(uname);
+      else if(action==='delete') confirmDeleteUser(uname);
+    };
+  }
+}
+
+function refreshLastLogins(){ renderUsers(); }
+
+function confirmDeleteUser(uname){
+  const all=getAllUsers(),u=all[uname];
+  if(!u) return;
+  const row=document.getElementById('urow-'+uname);
+  if(!row) return;
+  const actionCell=row.querySelector('.user-actions');
+  if(!actionCell) return;
+  // Build confirmation UI without any inline onclick — use data attributes
+  actionCell.innerHTML=
+    '<div class="del-confirm">'
+    +'<span class="del-confirm-text">Delete '+u.displayName+'?</span>'
+    +'<button class="del-yes" data-uname="'+uname.replace(/"/g,'&quot;')+'" data-action="confirm-delete">Yes, delete</button>'
+    +'<button class="del-no" data-action="cancel-delete">Cancel</button>'
+    +'</div>';
+  // Wire up the buttons
+  actionCell.querySelector('.del-yes').onclick=function(){deleteUser(this.getAttribute('data-uname'));};
+  actionCell.querySelector('.del-no').onclick=function(){renderUsers();};
+}
+
+
+
+
+
+function deleteUser(uname){
+  const all=getAllUsers(),u=all[uname];if(!u)return;
+  if(CU&&CU.username===uname){alert('You cannot delete your own account.');return;}
+  if(u.role==='admin'&&Object.values(all).filter(x=>x.role==='admin').length<=1){alert('Cannot delete the last admin.');return;}
+  if(!confirm('Delete "'+u.displayName+'" (@'+uname+')? This cannot be undone.'))return;
+  if(u.builtin){const d=getDeletedBuiltins();if(!d.includes(uname)){d.push(uname);localStorage.setItem('sd_deleted',JSON.stringify(d));}}
+  else{const c=getCustomUsers();delete c[uname];saveCustomUsers(c);}
+  const extras=getUserExtras();delete extras[uname];saveUserExtras(extras);
+  renderUsers();
+}
+
+// ── ADD MODAL ─────────────────────────────────────────────────────────────
+function openAddModal(){
+  ['mu-name','mu-ini','mu-user','mu-email','mu-pw','mu-pw2'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('mu-role').value='member';document.getElementById('mu-2fa').checked=false;
+  document.getElementById('addErr').style.display='none';document.getElementById('addModal').classList.add('open');
+}
+function closeAddModal(){document.getElementById('addModal').classList.remove('open');}
+function saveNewUser(){
+  const name=document.getElementById('mu-name').value.trim(),ini=document.getElementById('mu-ini').value.trim().toUpperCase();
+  const uname=document.getElementById('mu-user').value.trim().toLowerCase().replace(/\s+/g,'');
+  const email=document.getElementById('mu-email').value.trim().toLowerCase();
+  const role=document.getElementById('mu-role').value,pw=document.getElementById('mu-pw').value,pw2=document.getElementById('mu-pw2').value;
+  const twoFA=document.getElementById('mu-2fa').checked;
+  const err=document.getElementById('addErr'),show=m=>{err.textContent=m;err.style.display='block';};
+  if(!name||!ini||!uname||!pw) return show('Please fill in all required fields.');
+  if(pw.length<6) return show('Password must be at least 6 characters.');
+  if(pw!==pw2) return show('Passwords do not match.');
+  if(getAllUsers()[uname]) return show('Username "'+uname+'" is already taken.');
+  if(twoFA&&!email) return show('An email address is required to enable 2FA.');
+  const c=getCustomUsers();c[uname]={password:pw,role,displayName:name,initials:ini};saveCustomUsers(c);
+  setUserExtra(uname,{email:email||null,twoFA:twoFA&&!!email});
+  closeAddModal();renderUsers();
+}
+
+// ── EDIT MODAL ────────────────────────────────────────────────────────────
+function openEditModal(uname){
+  const all=getAllUsers(),u=all[uname];if(!u)return;
+  document.getElementById('eu-orig').value=uname;document.getElementById('eu-name').value=u.displayName;
+  document.getElementById('eu-ini').value=u.initials;document.getElementById('eu-user').value=uname;
+  document.getElementById('eu-role').value=u.role;document.getElementById('eu-email').value=u.email||'';
+  document.getElementById('eu-pw').value='';document.getElementById('eu-pw2').value='';
+  document.getElementById('eu-2fa').checked=!!(u.twoFA&&u.email);
+  document.getElementById('editErr').style.display='none';document.getElementById('editModal').classList.add('open');
+}
+function closeEditModal(){document.getElementById('editModal').classList.remove('open');}
+function saveEditUser(){
+  const orig=document.getElementById('eu-orig').value,name=document.getElementById('eu-name').value.trim();
+  const ini=document.getElementById('eu-ini').value.trim().toUpperCase();
+  const uname=document.getElementById('eu-user').value.trim().toLowerCase().replace(/\s+/g,'');
+  const email=document.getElementById('eu-email').value.trim().toLowerCase();
+  const role=document.getElementById('eu-role').value,pw=document.getElementById('eu-pw').value,pw2=document.getElementById('eu-pw2').value;
+  const twoFA=document.getElementById('eu-2fa').checked;
+  const err=document.getElementById('editErr'),show=m=>{err.textContent=m;err.style.display='block';};
+  if(!name||!ini||!uname) return show('Name, initials and username are required.');
+  if(pw&&pw.length<6) return show('New password must be at least 6 characters.');
+  if(pw&&pw!==pw2) return show('Passwords do not match.');
+  const all=getAllUsers();
+  if(uname!==orig&&all[uname]) return show('Username "'+uname+'" is already taken.');
+  if(all[orig]&&all[orig].role==='admin'&&role==='member'&&Object.values(all).filter(u=>u.role==='admin').length<=1) return show('Cannot demote the last admin.');
+  if(twoFA&&!email) return show('An email address is required to enable 2FA.');
+  const origUser=all[orig];
+  if(origUser&&origUser.builtin){const d=getDeletedBuiltins();if(!d.includes(orig)){d.push(orig);localStorage.setItem('sd_deleted',JSON.stringify(d));}}
+  else{const c=getCustomUsers();delete c[orig];saveCustomUsers(c);}
+  const c=getCustomUsers();c[uname]={password:pw||origUser.password,role,displayName:name,initials:ini};saveCustomUsers(c);
+  // Move extras if username changed
+  if(uname!==orig){const extras=getUserExtras();delete extras[orig];saveUserExtras(extras);}
+  setUserExtra(uname,{email:email||null,twoFA:twoFA&&!!email});
+  if(CU&&CU.username===orig){CU={username:uname,...c[uname]};document.getElementById('sidebarName').textContent=name;document.getElementById('sidebarAvatar').textContent=ini;}
+  closeEditModal();renderUsers();
+}
+
+// ── PROFILE MODAL (Change Password + My 2FA) ──────────────────────────────
+function openProfileModal(){
+  if(!CU)return;
+  const extra=getUserExtra(CU.username);
+  document.getElementById('profileAvatar').textContent=CU.initials;
+  document.getElementById('profileName').textContent=CU.displayName;
+  document.getElementById('profileUsername').textContent='@'+CU.username;
+  document.getElementById('profileEmail').textContent=extra.email||'No email set';
+  document.getElementById('my-email').value=extra.email||'';
+  document.getElementById('my-2fa').checked=!!(extra.twoFA&&extra.email);
+  document.getElementById('my2faDesc').textContent=extra.email?'2FA will use: '+maskEmail(extra.email):'Add an email address first to enable 2FA';
+  document.getElementById('cp-current').value='';document.getElementById('cp-new').value='';document.getElementById('cp-confirm').value='';
+  document.getElementById('profileErr').style.display='none';document.getElementById('profileOk').style.display='none';
+  document.getElementById('profileModal').classList.add('open');
+  closeSidebar();
+}
+function closeProfileModal(){document.getElementById('profileModal').classList.remove('open');}
+
+function changePassword(){
+  const current=document.getElementById('cp-current').value;
+  const newPw=document.getElementById('cp-new').value;
+  const confirm=document.getElementById('cp-confirm').value;
+  const errEl=document.getElementById('profileErr'),okEl=document.getElementById('profileOk');
+  errEl.style.display='none';okEl.style.display='none';
+  const show=m=>{errEl.textContent=m;errEl.style.display='block';};
+  if(!current||!newPw||!confirm) return show('Please fill in all password fields.');
+  const all=getAllUsers();
+  if(all[CU.username].password!==current) return show('Current password is incorrect.');
+  if(newPw.length<6) return show('New password must be at least 6 characters.');
+  if(newPw!==confirm) return show('New passwords do not match.');
+  if(newPw===current) return show('New password must be different from the current one.');
+  // Save
+  const u=all[CU.username];
+  if(u.builtin){
+    const d=getDeletedBuiltins();if(!d.includes(CU.username)){d.push(CU.username);localStorage.setItem('sd_deleted',JSON.stringify(d));}
+  }else{
+    const c=getCustomUsers();delete c[CU.username];saveCustomUsers(c);
+  }
+  const c=getCustomUsers();c[CU.username]={password:newPw,role:u.role,displayName:u.displayName,initials:u.initials};saveCustomUsers(c);
+  CU={...CU,password:newPw};
+  document.getElementById('cp-current').value='';document.getElementById('cp-new').value='';document.getElementById('cp-confirm').value='';
+  okEl.textContent='Password updated successfully!';okEl.style.display='block';
+}
+
+function saveMyEmail(){
+  const email=document.getElementById('my-email').value.trim().toLowerCase();
+  const errEl=document.getElementById('profileErr'),okEl=document.getElementById('profileOk');
+  errEl.style.display='none';okEl.style.display='none';
+  if(email&&!email.includes('@')) {errEl.textContent='Please enter a valid email address.';errEl.style.display='block';return;}
+  setUserExtra(CU.username,{email:email||null});
+  document.getElementById('profileEmail').textContent=email||'No email set';
+  const extra=getUserExtra(CU.username);
+  document.getElementById('my2faDesc').textContent=email?'2FA will use: '+maskEmail(email):'Add an email address first to enable 2FA';
+  if(!email){setUserExtra(CU.username,{twoFA:false});document.getElementById('my-2fa').checked=false;}
+  okEl.textContent='Email address saved.';okEl.style.display='block';
+}
+
+function toggleMy2FA(){
+  const errEl=document.getElementById('profileErr'),okEl=document.getElementById('profileOk');
+  errEl.style.display='none';okEl.style.display='none';
+  const extra=getUserExtra(CU.username);
+  const checked=document.getElementById('my-2fa').checked;
+  if(checked&&!extra.email){
+    document.getElementById('my-2fa').checked=false;
+    errEl.textContent='Please save an email address first, then enable 2FA.';errEl.style.display='block';return;
+  }
+  const cfg=getEmailJSConfig();
+  if(checked&&(!cfg||!cfg.publicKey)){
+    errEl.textContent='EmailJS is not configured. Go to Email/2FA Setup in the sidebar first.';errEl.style.display='block';
+    document.getElementById('my-2fa').checked=false;return;
+  }
+  setUserExtra(CU.username,{twoFA:checked});
+  okEl.textContent='2FA '+(checked?'enabled':'disabled')+' for your account.';okEl.style.display='block';
+}
+
+// ── EMAILJS CONFIG ────────────────────────────────────────────────────────
+function loadEmailConfig(){
+  const cfg=getEmailJSConfig();
+  if(cfg){
+    document.getElementById('ejs-service').value=cfg.serviceId||'';
+    document.getElementById('ejs-template').value=cfg.templateId||'';
+    document.getElementById('ejs-pubkey').value=cfg.publicKey||'';
+  }
+  const status=document.getElementById('ejsStatus');
+  status.textContent=cfg&&cfg.publicKey?'Status: Configured — EmailJS is active.':'Status: Not configured — 2FA emails will not work.';
+  status.style.color=cfg&&cfg.publicKey?'#4ADE80':'#FCA5A5';
+}
+
+function saveEmailJSConfig(){
+  const svc=document.getElementById('ejs-service').value.trim();
+  const tpl=document.getElementById('ejs-template').value.trim();
+  const key=document.getElementById('ejs-pubkey').value.trim();
+  const err=document.getElementById('ejsErr'),ok=document.getElementById('ejsOk');
+  err.style.display='none';ok.style.display='none';
+  if(!svc||!tpl||!key){err.textContent='All three fields are required.';err.style.display='block';return;}
+  localStorage.setItem('sd_emailjs',JSON.stringify({serviceId:svc,templateId:tpl,publicKey:key}));
+  emailjs.init(key);
+  ok.textContent='Configuration saved successfully!';ok.style.display='block';
+  const status=document.getElementById('ejsStatus');
+  status.textContent='Status: Configured — EmailJS is active.';status.style.color='#4ADE80';
+}
+
+function clearEmailJSConfig(){
+  if(!confirm('Remove EmailJS configuration? This will disable 2FA for all users.'))return;
+  localStorage.removeItem('sd_emailjs');
+  document.getElementById('ejs-service').value='';document.getElementById('ejs-template').value='';document.getElementById('ejs-pubkey').value='';
+  document.getElementById('ejsOk').style.display='none';
+  const err=document.getElementById('ejsErr');err.textContent='Configuration cleared. 2FA is now disabled.';err.style.display='block';
+  const status=document.getElementById('ejsStatus');
+  status.textContent='Status: Not configured.';status.style.color='#FCA5A5';
+}
+
+async function testEmailJS(){
+  const svc=document.getElementById('ejs-service').value.trim();
+  const tpl=document.getElementById('ejs-template').value.trim();
+  const key=document.getElementById('ejs-pubkey').value.trim();
+  const err=document.getElementById('ejsErr'),ok=document.getElementById('ejsOk'),btn=document.getElementById('testEmailBtn');
+  err.style.display='none';ok.style.display='none';
+  const extra=getUserExtra(CU.username);
+  if(!extra.email){err.textContent='Add your email in Profile & Security (click your avatar) before testing.';err.style.display='block';return;}
+  if(!svc||!tpl||!key){err.textContent='Please fill in and save all three fields first.';err.style.display='block';return;}
+  btn.textContent='Sending…';btn.disabled=true;
+  try{
+    emailjs.init(key);
+    await emailjs.send(svc,tpl,{to_email:extra.email,to_name:CU.displayName,otp_code:'123456',app_name:'TriMax Sales Suite'});
+    ok.textContent='Test email sent to '+extra.email+'! Check your inbox.';ok.style.display='block';
+  }catch(e){
+    err.textContent='Failed to send: '+(e.text||e.message||'Check your credentials.');err.style.display='block';
+  }finally{btn.textContent='Send Test Email';btn.disabled=false;}
+}
+
+// ── MEMBER FORM ───────────────────────────────────────────────────────────
+function submitForm(){
+  const deal=document.getElementById('f-deal').value.trim(),client=document.getElementById('f-client').value.trim();
+  const value=document.getElementById('f-value').value,stage=document.getElementById('f-stage').value,close=document.getElementById('f-close').value;
+  const entity=document.getElementById('f-entity').value;
+  if(!entity||!deal||!client||!value||!stage||!close){alert('Please fill in all required fields (*).');return;}
+  const productVal = getProductValue();
+  if(document.getElementById('f-product').value==='Others (Please Specify)' && (!document.getElementById('f-product-other').value||!document.getElementById('f-product-other').value.trim())){alert('Please specify the nature of service.');return;}
+  const sub={entity,deal,client,value:+value,stage,closeDate:close,prob:document.getElementById('f-prob').value||0,priority:document.getElementById('f-priority').value,product:productVal,contact:document.getElementById('f-contact').value,notes:document.getElementById('f-notes').value,submittedBy:CU.displayName,date:new Date().toISOString().slice(0,10)};
+  const subs=getSubs();subs.push(sub);saveSubs(subs);
+  ['f-deal','f-client','f-value','f-close','f-prob','f-contact','f-notes','f-product-other'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('f-entity').value='';
+  document.getElementById('f-stage').value='';document.getElementById('f-product').value='';document.getElementById('f-priority').value='Medium';
+  toggleProductOther();
+  const t=document.getElementById('successToast');t.style.display='flex';setTimeout(()=>{t.style.display='none';},4000);
+  window.scrollTo(0,0);
+}
+
+// ── CSV ───────────────────────────────────────────────────────────────────
+function dlCSV(type){
+  let rows=[],fn='';
+  if(type==='pipeline'){fn='pipeline.csv';rows=[['ID','Deal','Client','Rep','Stage','Open','Close','Value','Prob%','Weighted','Priority','Notes','Status']];[...DEALS,...getSubs().map(s=>({id:'SUB',name:s.deal,client:s.client,rep:s.submittedBy,stage:s.stage,open:s.date,close:s.closeDate,value:s.value,prob:s.prob,priority:s.priority,notes:s.notes,status:'Active'}))].forEach(d=>rows.push([d.id,d.name,d.client,d.rep,d.stage,d.open,d.close,d.value,d.prob,Math.round(d.value*d.prob/100),d.priority,d.notes,d.status]));}
+  else if(type==='revenue'){fn='revenue.csv';rows=[['Rep','Region','Jan','Feb','Mar','YTD','Target','Attainment%']];REPS.forEach(r=>rows.push([r.name,r.region,...r.monthly,r.ytd,r.target,Math.round(r.ytd/r.target*100)+'%']));}
+  else if(type==='reps'){fn='reps.csv';rows=[['Rep','Region','Won','Lost','Win Rate','YTD','Target','Attainment%','Pipeline','Calls']];REPS.forEach(r=>rows.push([r.name,r.region,r.won,r.lost,pct(r.won/(r.won+r.lost)),r.ytd,r.target,pct(r.ytd/r.target),r.pipeline,r.calls]));}
+  else if(type==='products'){fn='products.csv';rows=[['Product','Category','Units','Unit Price','Revenue','Target','Attainment%','Margin%','Top Rep']];PRODS.forEach(p=>rows.push([p.name,p.cat,p.units,p.price,p.units*p.price,p.target,pct((p.units*p.price)/p.target),pct(p.margin),p.topRep]));}
+  else if(type==='submissions'){fn='submissions.csv';rows=[['Date','Entity','Deal','Client','By','Stage','Value','Prob%','Close','Priority','Product','Contact','Notes']];getSubs().forEach(s=>rows.push([s.date,s.entity||'',s.deal,s.client,s.submittedBy,s.stage,s.value,s.prob,s.closeDate,s.priority,s.product,s.contact,s.notes]));}
+  else if(type==='sales'){fn='sales.csv';rows=[['Date','Client','POC Name','POC Phone','Nature','Gross Amount','Probability%','Expected Value','Submitted By','Remarks']];getSalesData().forEach(s=>rows.push([s.date,s.client,s.poc,s.phone,s.nature,s.amount,s.prob,s.expectedValue,s.submittedBy,s.remarks]));}
+  const csv=rows.map(r=>r.map(c=>'"'+String(c||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=fn;a.click();
+}
+
+// ── KPI HELPER ────────────────────────────────────────────────────────────
+function kpis(id,data){document.getElementById(id).innerHTML=data.map(([l,v,c])=>'<div class="kpi-card"><div class="kpi-label">'+l+'</div><div class="kpi-val '+c+'">'+v+'</div></div>').join('');}
+
+
+// ── SALES DATA ────────────────────────────────────────────────────────────
+function getSalesData(){try{return JSON.parse(localStorage.getItem('sd_sales')||'[]');}catch(e){return [];}}
+function saveSalesData(a){localStorage.setItem('sd_sales',JSON.stringify(a));}
+
+// ── MEMBER TAB SWITCHER ───────────────────────────────────────────────────
+// switchMemberTab defined below
+
+// ── LIVE PREVIEW ──────────────────────────────────────────────────────────
+function updateSalesPreview(){
+  const amount = parseFloat((document.getElementById('s-amount')||{}).value)||0;
+  const prob   = parseFloat((document.getElementById('s-prob')||{}).value)||0;
+  const preview= document.getElementById('s-preview');
+  if(amount>0&&prob>0){
+    const expected = amount*(prob/100);
+    document.getElementById('s-prev-gross').textContent = 'Rs.'+Math.round(amount).toLocaleString('en-IN');
+    document.getElementById('s-prev-prob').textContent  = prob+'%';
+    document.getElementById('s-prev-exp').textContent   = 'Rs.'+Math.round(expected).toLocaleString('en-IN');
+    preview.style.display='block';
+  }else{
+    preview.style.display='none';
+  }
+}
+
+// Wire up live preview listeners (run after DOM ready)
+(function(){
+  function wire(){
+    const a=document.getElementById('s-amount'),p=document.getElementById('s-prob');
+    if(a&&p){a.addEventListener('input',updateSalesPreview);p.addEventListener('change',updateSalesPreview);}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire);
+  else wire();
+})();
+
+// ── SUBMIT SALES ──────────────────────────────────────────────────────────
+function submitSales(){
+  const clientEl = document.getElementById('s-client');
+  if(!clientEl) return; // form not present in this view
+  const client = clientEl.value.trim();
+  const poc    = document.getElementById('s-poc').value.trim();
+  const phone  = document.getElementById('s-phone').value.trim();
+  const nature = document.getElementById('s-nature').value;
+  const amount = document.getElementById('s-amount').value;
+  const prob   = document.getElementById('s-prob').value;
+  const remarks= document.getElementById('s-remarks').value.trim();
+
+  if(!client||!poc||!phone||!nature||!amount||!prob){
+    alert('Please fill in all required fields (*).');return;
+  }
+  if(+prob<10||+prob>100){alert('Probability must be between 10% and 100%.');return;}
+
+  const sale = {
+    client, poc, phone, nature,
+    amount:+amount, prob:+prob,
+    expectedValue:Math.round(+amount*(+prob/100)),
+    remarks, submittedBy:CU.displayName,
+    date:new Date().toISOString().slice(0,10)
+  };
+
+  const data=getSalesData();data.push(sale);saveSalesData(data);
+  updateSalesBadge();
+
+  // Reset form
+  ['s-client','s-poc','s-phone','s-amount','s-remarks'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const sn=document.getElementById('s-nature');if(sn)sn.value='';
+  const spb=document.getElementById('s-prob');if(spb)spb.value='';
+  const sp=document.getElementById('s-preview');if(sp)sp.style.display='none';
+
+  const t=document.getElementById('salesToast');
+  if(t){t.style.display='flex';setTimeout(()=>{t.style.display='none';},4000);}
+  window.scrollTo(0,0);
+}
+
+// ── ADMIN: RENDER SALES ───────────────────────────────────────────────────
+function renderSalesKPIs(){
+  const data=getSalesData();
+  const gross=data.reduce((s,x)=>s+x.amount,0);
+  const exp=data.reduce((s,x)=>s+x.expectedValue,0);
+  const wl=data.filter(x=>x.nature==='White Labeled').length;
+  const ip=data.filter(x=>x.nature==='IP').length;
+  kpis('sales-kpis',[
+    ['Total Submissions',data.length,'blue'],
+    ['Total Gross',fmt(gross),'purple'],
+    ['Expected Value',fmt(exp),'green'],
+    ['White Labeled',wl,'teal'],
+    ['IP',ip,'amber'],
+  ]);
+}
+
+function renderSalesAdmin(){
+  updateSalesBadge();renderSalesKPIs();
+  const data=getSalesData();
+  const repSel=document.getElementById('slsf-rep'),rv=repSel.value;
+  const nf=document.getElementById('slsf-nature').value;
+  const uniq=[...new Set(data.map(s=>s.submittedBy))];
+  repSel.innerHTML='<option value="">All Reps</option>'+uniq.map(r=>'<option'+(r===rv?' selected':'')+'>'+r+'</option>').join('');
+  const fd=data.filter(s=>(!rv||s.submittedBy===rv)&&(!nf||s.nature===nf));
+  const tbody=document.getElementById('sales-table');
+  if(!fd.length){tbody.innerHTML='<tr><td colspan="10" style="text-align:center;padding:32px;color:var(--muted)">No sales submitted yet</td></tr>';return;}
+  tbody.innerHTML=[...fd].reverse().map(s=>{
+    const pctColor=s.prob>=80?'#4ADE80':s.prob>=50?'#FCD34D':'#6EA4F5';
+    const natureBadge=s.nature==='IP'?'<span class="badge badge-purple">IP</span>':'<span class="badge badge-blue">White Labeled</span>';
+    return '<tr>'
+      +'<td class="sub-meta">'+s.date+'</td>'
+      +'<td><strong>'+s.client+'</strong></td>'
+      +'<td>'+s.poc+'</td>'
+      +'<td style="font-family:var(--mono);font-size:11px">'+s.phone+'</td>'
+      +'<td>'+natureBadge+'</td>'
+      +'<td style="color:#6EA4F5;font-weight:600">'+fmt(s.amount)+'</td>'
+      +'<td><span style="font-weight:600;color:'+pctColor+'">'+s.prob+'%</span></td>'
+      +'<td style="color:#4ADE80;font-weight:600">'+fmt(s.expectedValue)+'</td>'
+      +'<td>'+s.submittedBy+'</td>'
+      +'<td style="font-size:11px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(s.remarks||'—')+'</td>'
+      +'</tr>';
+  }).join('');
+}
+
+function updateSalesBadge(){
+  const n=getSalesData().length;
+  const el=document.getElementById('sales-badge');if(el)el.textContent=n;
+}
+
+function clearSalesData(){
+  if(!confirm('Clear all submitted sales? This cannot be undone.'))return;
+  saveSalesData([]);renderSalesAdmin();
+}
+
+
+
+// ── MY SALES (member view) ────────────────────────────────────────────────
+function renderMySales(){
+  if(!CU) return;
+  const all = getSalesData().filter(s => s.submittedBy === CU.displayName);
+  const nf  = document.getElementById('mysf-nature') ? document.getElementById('mysf-nature').value : '';
+  const fd  = nf ? all.filter(s => s.nature === nf) : all;
+
+  // Stats
+  const totalGross = all.reduce((s,x)=>s+x.amount,0);
+  const totalExp   = all.reduce((s,x)=>s+x.expectedValue,0);
+  const wlCount    = all.filter(x=>x.nature==='White Labeled').length;
+  const ipCount    = all.filter(x=>x.nature==='IP').length;
+  const statsEl    = document.getElementById('mysales-stats');
+  if(statsEl){
+    statsEl.innerHTML = [
+      ['Total Deals',all.length,'#6EA4F5'],
+      ['Total Gross','Rs.'+Math.round(totalGross).toLocaleString('en-IN'),'#A78BFA'],
+      ['Expected Value','Rs.'+Math.round(totalExp).toLocaleString('en-IN'),'#4ADE80'],
+      ['White Labeled',wlCount,'#6EA4F5'],
+      ['IP',ipCount,'#FCD34D'],
+    ].map(([l,v,c])=>'<div class="stat-card"><div class="stat-val" style="color:'+c+'">'+v+'</div><div class="stat-label">'+l+'</div></div>').join('');
+  }
+
+  const tbody = document.getElementById('mysales-table');
+  if(!tbody) return;
+  if(!fd.length){
+    tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--muted)">No sales submitted yet — use Submit Sales to add your first deal</td></tr>';
+    return;
+  }
+  tbody.innerHTML = [...fd].reverse().map(s=>{
+    const pCol = s.prob>=80?'#4ADE80':s.prob>=50?'#FCD34D':'#6EA4F5';
+    const npill = s.nature==='IP'?'<span class="nature-pill nature-ip">IP</span>':'<span class="nature-pill nature-wl">White Labeled</span>';
+    return '<tr>'
+      +'<td class="sub-meta">'+s.date+'</td>'
+      +'<td><strong>'+s.client+'</strong></td>'
+      +'<td>'+s.poc+'</td>'
+      +'<td style="font-family:var(--mono);font-size:11px">'+s.phone+'</td>'
+      +'<td>'+npill+'</td>'
+      +'<td style="color:#6EA4F5;font-weight:600">Rs.'+Math.round(s.amount).toLocaleString('en-IN')+'</td>'
+      +'<td><span style="font-weight:600;color:'+pCol+'">'+s.prob+'%</span></td>'
+      +'<td style="color:#4ADE80;font-weight:600">Rs.'+Math.round(s.expectedValue).toLocaleString('en-IN')+'</td>'
+      +'<td style="font-size:11px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(s.remarks||'—')+'</td>'
+      +'</tr>';
+  }).join('');
+}
+
+function dlMySalesCSV(){
+  if(!CU) return;
+  const data = getSalesData().filter(s=>s.submittedBy===CU.displayName);
+  const rows = [['Date','Client','POC Name','POC Phone','Nature','Gross Amount','Probability%','Expected Value','Remarks']];
+  data.forEach(s=>rows.push([s.date,s.client,s.poc,s.phone,s.nature,s.amount,s.prob,s.expectedValue,s.remarks]));
+  const csv = rows.map(r=>r.map(c=>'"'+String(c||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download = 'my_sales.csv'; a.click();
+}
+
+// ── REMINDERS ENGINE ──────────────────────────────────────────────────────
+const REMIND_KEY   = 'sd_dismissed_reminders';
+const REMIND_SNOOZE= 'sd_snoozed_reminders';
+
+function getDismissed(){try{return JSON.parse(localStorage.getItem(REMIND_KEY)||'[]');}catch(e){return [];}}
+function getSnoozed(){try{return JSON.parse(localStorage.getItem(REMIND_SNOOZE)||'{}');}catch(e){return {};}}
+function dismissReminder(key){const d=getDismissed();if(!d.includes(key)){d.push(key);localStorage.setItem(REMIND_KEY,JSON.stringify(d));}renderReminders();}
+function snoozeReminder(key,days){const s=getSnoozed();s[key]=Date.now()+days*24*60*60*1000;localStorage.setItem(REMIND_SNOOZE,JSON.stringify(s));renderReminders();}
+
+function getOpenLeads(){
+  if(!CU) return [];
+  return getSubs().filter(s=>s.submittedBy===CU.displayName && s.status!=='Won' && s.status!=='Lost');
+}
+
+function buildReminderKey(sub){return 'rem_'+sub.date+'_'+sub.deal.replace(/\s+/g,'_').slice(0,20);}
+
+function checkAllReminders(){
+  renderReminders();
+  scheduleNotifications();
+}
+
+function renderReminders(){
+  if(!CU) return;
+  const leads = getOpenLeads();
+  const dismissed = getDismissed();
+  const snoozed   = getSnoozed();
+  const now = Date.now();
+  const listEl = document.getElementById('reminder-list');
+  if(!listEl) return;
+
+  // Check notification permission banner
+  const banner = document.getElementById('notif-permission-banner');
+  if(banner){
+    const hasPerm = !('Notification' in window) || Notification.permission === 'granted';
+    banner.style.display = hasPerm ? 'none' : 'flex';
+  }
+
+  // Build reminder items
+  const items = leads.map(sub=>{
+    const key = buildReminderKey(sub);
+    if(dismissed.includes(key)) return null;
+    if(snoozed[key] && snoozed[key]>now) return null;
+
+    const submittedDate = new Date(sub.date);
+    const daysAgo = Math.floor((now - submittedDate.getTime())/(1000*60*60*24));
+
+    // Only remind on day 2, 4, 6, 8... (every 2 days)
+    if(daysAgo < 2) return null;
+
+    const isUrgent  = daysAgo >= 14;
+    const isWarning = daysAgo >= 7;
+    const closeDate = sub.closeDate ? new Date(sub.closeDate) : null;
+    const daysToClose = closeDate ? Math.ceil((closeDate-now)/(1000*60*60*24)) : null;
+    const isPastClose = daysToClose !== null && daysToClose < 0;
+
+    return {sub, key, daysAgo, daysToClose, isPastClose, isUrgent, isWarning};
+  }).filter(Boolean);
+
+  // Sort: urgent first, then by daysAgo desc
+  items.sort((a,b)=>{
+    if(a.isPastClose !== b.isPastClose) return a.isPastClose?-1:1;
+    if(a.isUrgent !== b.isUrgent) return a.isUrgent?-1:1;
+    if(a.isWarning !== b.isWarning) return a.isWarning?-1:1;
+    return b.daysAgo - a.daysAgo;
+  });
+
+  // Update badge
+  const badgeEl = document.getElementById('reminder-badge');
+  if(badgeEl){
+    badgeEl.textContent = items.length;
+    badgeEl.style.display = items.length>0?'inline':'none';
+  }
+
+  if(!items.length){
+    listEl.innerHTML = '<div style="text-align:center;padding:40px 20px;color:var(--muted)">'
+      +'<div style="font-size:32px;margin-bottom:12px;opacity:.4">&#10003;</div>'
+      +'<div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:6px">All caught up!</div>'
+      +'<div style="font-size:13px">No open leads need your attention right now.<br>Check back in 2 days.</div>'
+      +'</div>';
+    return;
+  }
+
+  listEl.innerHTML = items.map(({sub,key,daysAgo,daysToClose,isPastClose,isUrgent,isWarning})=>{
+    const cardClass = isUrgent||isPastClose?'urgent':isWarning?'warning':'';
+    const dotClass  = isUrgent||isPastClose?'urgent':isWarning?'warning':'ok';
+
+    let closeMeta = '';
+    if(isPastClose)  closeMeta = '<span style="color:#FCA5A5;font-weight:600">&#9888; Overdue by '+Math.abs(daysToClose)+' day(s)</span> · ';
+    else if(daysToClose!==null) closeMeta = 'Closes in '+daysToClose+' day(s) · ';
+
+    const urgencyText = isUrgent||isPastClose ? '🔴 Urgent' : isWarning ? '🟡 Follow up needed' : '🔵 Due for check-in';
+    const daysText = daysAgo===1?'1 day ago':daysAgo+' days ago';
+
+    return '<div class="remind-card '+cardClass+'">'
+      +'<div class="remind-dot '+dotClass+'"></div>'
+      +'<div class="remind-card-body">'
+      +'<div class="remind-card-title">'+sub.deal+'</div>'
+      +'<div class="remind-card-meta">'+closeMeta+sub.client+' · Submitted '+daysText+'<br><span style="color:var(--text)">'+urgencyText+'</span>'
+      +(sub.prob?' · Probability: '+sub.prob+'%':'')
+      +'</div>'
+      +'<div class="remind-card-actions">'
+      +'<button class="remind-btn primary" onclick="markLeadWon(\''+key+'\')">Mark Won</button>'
+      +'<button class="remind-btn" onclick="snoozeReminder(\''+key+'\',2)">Snooze 2 days</button>'
+      +'<button class="remind-btn" onclick="snoozeReminder(\''+key+'\',7)">Snooze 1 week</button>'
+      +'<button class="remind-btn dismiss" onclick="dismissReminder(\''+key+'\')">Dismiss</button>'
+      +'</div></div></div>';
+  }).join('');
+}
+
+function markLeadWon(key){
+  // Mark the submission as won in subs array
+  const subs = getSubs();
+  // find by key match approach: dismiss from reminders
+  dismissReminder(key);
+  renderReminders();
+}
+
+// ── BROWSER NOTIFICATIONS ─────────────────────────────────────────────────
+async function requestNotifPermission(){
+  if(!('Notification' in window)){alert('This browser does not support notifications.');return;}
+  const perm = await Notification.requestPermission();
+  if(perm==='granted'){
+    const banner=document.getElementById('notif-permission-banner');
+    if(banner) banner.style.display='none';
+    scheduleNotifications();
+    new Notification('TriMax Sales Suite',{body:'Notifications enabled! You will be reminded about open leads every 2 days.',icon:''});
+  }
+}
+
+function scheduleNotifications(){
+  if(!CU||!('Notification' in window)||Notification.permission!=='granted') return;
+  const leads = getOpenLeads();
+  const dismissed = getDismissed();
+  const snoozed   = getSnoozed();
+  const now = Date.now();
+  let notified = 0;
+
+  leads.forEach(sub=>{
+    const key = buildReminderKey(sub);
+    if(dismissed.includes(key)) return;
+    if(snoozed[key]&&snoozed[key]>now) return;
+    const daysAgo = Math.floor((now-new Date(sub.date).getTime())/(1000*60*60*24));
+    if(daysAgo>=2 && daysAgo%2===0){
+      // Throttle: only fire first 3 to avoid notification spam
+      if(notified<3){
+        setTimeout(()=>{
+          try{
+            new Notification('TriMax — Follow up: '+sub.deal,{
+              body:'Client: '+sub.client+' · Submitted '+daysAgo+' days ago. Time to close!',
+              tag:'trimax-'+key,
+              renotify:true
+            });
+          }catch(e){}
+        }, notified*1500);
+        notified++;
+      }
+    }
+  });
+}
+
+// Check reminders on login and every 4 hours
+function startReminderLoop(){
+  checkAllReminders();
+  setInterval(checkAllReminders, 4*60*60*1000);
+  setTimeout(()=>{ populateClosureDropdown(); populateEditDropdown(); }, 500);
+}
+
+// ── PATCH switchMemberTab to handle new tabs ───────────────────────────────
+const _origSwitchMember = switchMemberTab;
+// redefine
+function switchMemberTab(tab){
+  const panels = ['opportunity','editopportunity','closure','mysales','reminders'];
+  panels.forEach(p=>{
+    const el=document.getElementById('member-'+p);
+    if(el) el.style.display = p===tab?'block':'none';
+  });
+  document.querySelectorAll('[id^="mnav-"]').forEach(n=>n.classList.remove('active'));
+  const nel=document.getElementById('mnav-'+tab);if(nel)nel.classList.add('active');
+  window.scrollTo(0,0);
+  if(tab==='mysales') renderMySales();
+  if(tab==='reminders') renderReminders();
+  if(tab==='closure'){
+    document.getElementById('closureWonToast').style.display='none';
+    document.getElementById('closureLostToast').style.display='none';
+    document.getElementById('closureForm').style.display='block';
+    populateClosureDropdown();
+  }
+  if(tab==='editopportunity'){
+    document.getElementById('editOppToast').style.display='none';
+    document.getElementById('eo-form').style.display='none';
+    populateEditDropdown();
+  }
+}
+
+
+
+// ── CLOSURE FEATURE ───────────────────────────────────────────────────────
+function populateClosureDropdown(){
+  if(!CU) return;
+  const sel = document.getElementById('cl-deal');
+  if(!sel) return;
+  // Get open subs belonging to this user
+  const myOpen = getSubs().filter(s =>
+    s.submittedBy === CU.displayName &&
+    s.status !== 'Won' && s.status !== 'Lost'
+  );
+  sel.innerHTML = '<option value="">Choose an open opportunity…</option>'
+    + myOpen.map((s,i) => '<option value="'+i+'">'+s.deal+' — '+s.client+'</option>').join('');
+  // Store reference for lookup
+  sel._myOpen = myOpen;
+  // Hide preview
+  document.getElementById('cl-preview').style.display = 'none';
+  // Reset radio
+  document.querySelectorAll('input[name="cl-outcome"]').forEach(r=>r.checked=false);
+  updateClosureCard();
+}
+
+function onClosureDealChange(){
+  const sel = document.getElementById('cl-deal');
+  const idx = parseInt(sel.value);
+  const preview = document.getElementById('cl-preview');
+  if(isNaN(idx) || !sel._myOpen){preview.style.display='none';return;}
+  const sub = sel._myOpen[idx];
+  if(!sub){preview.style.display='none';return;}
+  document.getElementById('clp-client').textContent = sub.client || '—';
+  document.getElementById('clp-stage').textContent  = sub.stage  || '—';
+  document.getElementById('clp-value').textContent  = sub.value  ? 'Rs.'+Math.round(sub.value).toLocaleString('en-IN') : '—';
+  document.getElementById('clp-close').textContent  = sub.closeDate || '—';
+  preview.style.display = 'block';
+}
+
+function updateClosureCard(){
+  const won  = document.querySelector('input[name="cl-outcome"][value="Won"]');
+  const lost = document.querySelector('input[name="cl-outcome"][value="Lost"]');
+  const wonOpt  = document.getElementById('cl-won-opt');
+  const lostOpt = document.getElementById('cl-lost-opt');
+  if(!won||!lost) return;
+  wonOpt.className  = 'closure-option' + (won.checked  ? ' selected-won'  : '');
+  lostOpt.className = 'closure-option' + (lost.checked ? ' selected-lost' : '');
+}
+
+function submitClosure(){
+  const sel     = document.getElementById('cl-deal');
+  const idx     = parseInt(sel.value);
+  const outcome = document.querySelector('input[name="cl-outcome"]:checked');
+  const notes   = document.getElementById('cl-notes').value.trim();
+
+  if(isNaN(idx)||sel.value===''){alert('Please select an opportunity.');return;}
+  if(!outcome){alert('Please select an outcome: Won or Lost.');return;}
+
+  const myOpen = sel._myOpen || [];
+  const sub    = myOpen[idx];
+  if(!sub){alert('Could not find the selected opportunity.');return;}
+
+  // Update the sub in storage
+  const allSubs = getSubs();
+  const subIdx  = allSubs.findIndex(s =>
+    s.deal === sub.deal && s.client === sub.client && s.submittedBy === sub.submittedBy && s.date === sub.date
+  );
+  if(subIdx !== -1){
+    allSubs[subIdx].status      = outcome.value;
+    allSubs[subIdx].closureNote = notes;
+    allSubs[subIdx].closedAt    = new Date().toISOString().slice(0,10);
+    saveSubs(allSubs);
+  }
+
+  const dealName = sub.deal + ' — ' + sub.client;
+
+  // Hide form
+  document.getElementById('closureForm').style.display = 'none';
+
+  if(outcome.value === 'Won'){
+    document.getElementById('wonDealName').textContent = dealName;
+    document.getElementById('closureWonToast').style.display = 'block';
+    document.getElementById('closureLostToast').style.display = 'none';
+    // Ring the bell animation on reminder badge
+    const badge = document.getElementById('reminder-badge');
+    if(badge) badge.classList.add('bell-ring');
+  } else {
+    document.getElementById('lostDealName').textContent = dealName;
+    document.getElementById('closureLostToast').style.display = 'block';
+    document.getElementById('closureWonToast').style.display = 'none';
+  }
+
+  // Auto-reset after 5 seconds so user can close another deal
+  setTimeout(()=>{
+    document.getElementById('closureWonToast').style.display = 'none';
+    document.getElementById('closureLostToast').style.display = 'none';
+    document.getElementById('closureForm').style.display = 'block';
+    document.getElementById('cl-notes').value = '';
+    populateClosureDropdown();
+    checkAllReminders(); // refresh reminders since a deal just closed
+  }, 5000);
+
+  window.scrollTo(0,0);
+}
+
+
+// ── PRODUCT "OTHERS" TOGGLE ───────────────────────────────────────────────
+function toggleProductOther(){
+  const sel = document.getElementById('f-product');
+  const row = document.getElementById('f-product-other-row');
+  if(!sel||!row) return;
+  const isOther = sel.value === 'Others (Please Specify)';
+  row.style.display = isOther ? 'block' : 'none';
+  if(!isOther) document.getElementById('f-product-other').value = '';
+}
+
+function getProductValue(){
+  const sel = document.getElementById('f-product');
+  if(!sel) return '';
+  if(sel.value === 'Others (Please Specify)'){
+    const other = (document.getElementById('f-product-other')||{}).value||'';
+    return other.trim() ? 'Others: '+other.trim() : 'Others';
+  }
+  return sel.value;
+}
+
+
+// ── EDIT OPPORTUNITY ──────────────────────────────────────────────────────
+function populateEditDropdown(){
+  if(!CU) return;
+  const sel = document.getElementById('eo-select');
+  if(!sel) return;
+  const myOpen = getSubs().filter(s =>
+    s.submittedBy === CU.displayName &&
+    s.status !== 'Won' && s.status !== 'Lost'
+  );
+  sel.innerHTML = '<option value="">Choose an opportunity…</option>'
+    + myOpen.map((s,i) => '<option value="'+i+'">'+s.deal+' — '+s.client+'</option>').join('');
+  sel._myOpen = myOpen;
+  // Hide form until selection
+  document.getElementById('eo-form').style.display = 'none';
+}
+
+function loadOpportunityForEdit(){
+  const sel = document.getElementById('eo-select');
+  const idx = parseInt(sel.value);
+  const form = document.getElementById('eo-form');
+  if(isNaN(idx) || sel.value === ''){
+    form.style.display = 'none';
+    return;
+  }
+  const sub = (sel._myOpen||[])[idx];
+  if(!sub){ form.style.display='none'; return; }
+
+  // Populate all fields
+  document.getElementById('eo-deal').value     = sub.deal || '';
+  document.getElementById('eo-client').value   = sub.client || '';
+  document.getElementById('eo-value').value    = sub.value || '';
+  document.getElementById('eo-stage').value    = sub.stage || '';
+  document.getElementById('eo-close').value    = sub.closeDate || '';
+  document.getElementById('eo-prob').value     = sub.prob || '';
+  document.getElementById('eo-priority').value = sub.priority || 'Medium';
+  document.getElementById('eo-contact').value  = sub.contact || '';
+  document.getElementById('eo-notes').value    = sub.notes || '';
+  document.getElementById('eo-id-badge').textContent = 'Submitted: '+sub.date;
+
+  // Handle product / nature of service
+  const productSel = document.getElementById('eo-product');
+  const knownOptions = ['Influencer Marketing','Event and Experiential Job','Studios Work','Consultancy'];
+  if(knownOptions.includes(sub.product)){
+    productSel.value = sub.product;
+    document.getElementById('eo-product-other-row').style.display = 'none';
+    document.getElementById('eo-product-other').value = '';
+  } else if(sub.product && sub.product.startsWith('Others:')){
+    productSel.value = 'Others (Please Specify)';
+    document.getElementById('eo-product-other').value = sub.product.replace('Others:','').trim();
+    document.getElementById('eo-product-other-row').style.display = 'block';
+  } else {
+    productSel.value = sub.product || '';
+    document.getElementById('eo-product-other-row').style.display = 'none';
+  }
+
+  form.style.display = 'block';
+  form.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function toggleEditProductOther(){
+  const sel = document.getElementById('eo-product');
+  const row = document.getElementById('eo-product-other-row');
+  if(!sel||!row) return;
+  const isOther = sel.value === 'Others (Please Specify)';
+  row.style.display = isOther ? 'block' : 'none';
+  if(!isOther) document.getElementById('eo-product-other').value = '';
+}
+
+function getEditProductValue(){
+  const sel = document.getElementById('eo-product');
+  if(!sel) return '';
+  if(sel.value === 'Others (Please Specify)'){
+    const other = (document.getElementById('eo-product-other')||{}).value || '';
+    return other.trim() ? 'Others: '+other.trim() : 'Others';
+  }
+  return sel.value;
+}
+
+function saveEditedOpportunity(){
+  const sel = document.getElementById('eo-select');
+  const idx = parseInt(sel.value);
+  if(isNaN(idx)||sel.value===''){alert('Please select an opportunity first.');return;}
+
+  const deal  = document.getElementById('eo-deal').value.trim();
+  const client= document.getElementById('eo-client').value.trim();
+  const value = document.getElementById('eo-value').value;
+  const stage = document.getElementById('eo-stage').value;
+  const close = document.getElementById('eo-close').value;
+
+  if(!deal||!client||!value||!stage||!close){
+    alert('Please fill in all required fields (Deal Name, Client, Value, Stage, Close Date).');return;
+  }
+  if(document.getElementById('eo-product').value==='Others (Please Specify)'){
+    const other = document.getElementById('eo-product-other').value.trim();
+    if(!other){alert('Please specify the nature of service.');return;}
+  }
+
+  const sub = (sel._myOpen||[])[idx];
+  if(!sub){alert('Could not find the original submission.');return;}
+
+  // Find and update in full subs array
+  const allSubs = getSubs();
+  const subIdx = allSubs.findIndex(s =>
+    s.deal === sub.deal &&
+    s.client === sub.client &&
+    s.submittedBy === sub.submittedBy &&
+    s.date === sub.date
+  );
+  if(subIdx === -1){alert('Could not locate the original record. It may have been deleted.');return;}
+
+  allSubs[subIdx] = {
+    ...allSubs[subIdx],
+    deal,
+    client,
+    value: +value,
+    stage,
+    closeDate: close,
+    prob:      document.getElementById('eo-prob').value || allSubs[subIdx].prob,
+    priority:  document.getElementById('eo-priority').value,
+    product:   getEditProductValue(),
+    contact:   document.getElementById('eo-contact').value.trim(),
+    notes:     document.getElementById('eo-notes').value.trim(),
+    lastEdited: new Date().toISOString().slice(0,10),
+  };
+  saveSubs(allSubs);
+
+  // Show success toast
+  const toast = document.getElementById('editOppToast');
+  toast.style.display = 'flex';
+  setTimeout(()=>{ toast.style.display='none'; }, 3500);
+
+  // Refresh dropdown with updated data and hide form
+  document.getElementById('eo-form').style.display = 'none';
+  populateEditDropdown();
+
+  // Also refresh reminders if open
+  checkAllReminders();
+  window.scrollTo(0,0);
+}
+
+function cancelEditOpportunity(){
+  document.getElementById('eo-select').value = '';
+  document.getElementById('eo-form').style.display = 'none';
+  document.getElementById('editOppToast').style.display = 'none';
+}
+
+
+// ── ADMIN MASTER ACCESS (submit as member) ────────────────────────────────
+function adminSwitchToMember(tab){
+  if(!CU || CU.role !== 'admin') return;
+  closeSidebar();
+  // Hide admin view, show member view
+  document.getElementById('admin-view').style.display  = 'none';
+  document.getElementById('member-view').style.display = 'block';
+  // Show all admin back buttons
+  document.querySelectorAll('[id^="admin-back-btn-"]').forEach(b => b.style.display = 'flex');
+  // Highlight sidebar nav
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const nel = document.getElementById('nav-am-'+tab);
+  if(nel) nel.classList.add('active');
+  // Switch to the requested member tab
+  switchMemberTab(tab);
+  document.getElementById('mob-page-label').textContent = {
+    opportunity:'Submit Opportunity', editopportunity:'Edit Opportunity',
+    closure:'Closure', mysales:'My Closed Sales', reminders:'Reminders'
+  }[tab] || '';
+  // Kick off reminder engine if not already running
+  if(!CU._reminderStarted){ CU._reminderStarted=true; startReminderLoop(); }
+}
+
+function adminBackToDashboard(){
+  if(!CU || CU.role !== 'admin') return;
+  // Hide member view, show admin view
+  document.getElementById('member-view').style.display = 'none';
+  document.getElementById('admin-view').style.display  = 'block';
+  document.querySelectorAll('[id^="admin-back-btn-"]').forEach(b => b.style.display = 'none');
+  // Re-activate overview
+  switchTab('overview');
+}
+
+
+// ── LAST LOGIN TRACKING ───────────────────────────────────────────────────
+function getLastLogins(){try{return JSON.parse(localStorage.getItem('sd_last_login')||'{}');}catch(e){return {};}}
+function recordLogin(uname){
+  const logins=getLastLogins();
+  logins[uname]={ts:Date.now(),date:new Date().toISOString()};
+  localStorage.setItem('sd_last_login',JSON.stringify(logins));
+}
+function formatLastLogin(uname){
+  const logins=getLastLogins();
+  const rec=logins[uname];
+  if(!rec) return '<span class="last-login never">Never</span>';
+  const diff=Math.floor((Date.now()-rec.ts)/60000); // minutes
+  if(diff<1)   return '<span class="last-login today">Just now</span>';
+  if(diff<60)  return '<span class="last-login today">'+diff+'m ago</span>';
+  const hrs=Math.floor(diff/60);
+  if(hrs<24)   return '<span class="last-login recent">'+hrs+'h ago</span>';
+  const days=Math.floor(hrs/24);
+  if(days<7)   return '<span class="last-login recent">'+days+'d ago</span>';
+  const d=new Date(rec.ts);
+  const dd=d.getDate().toString().padStart(2,'0');
+  const mm=(d.getMonth()+1).toString().padStart(2,'0');
+  const yy=d.getFullYear().toString().slice(2);
+  return '<span class="last-login">'+dd+'/'+mm+'/'+yy+'</span>';
+}
+
+// ── BADGE HELPERS ─────────────────────────────────────────────────────────
+function stageBadge(s){const m={Prospecting:'amber',Qualification:'amber',Proposal:'blue',Negotiation:'purple','Closed Won':'green','Closed Lost':'red'};return '<span class="badge badge-'+(m[s]||'slate')+'">'+s+'</span>';}
+function statBadge(s){const m={Active:'blue',Won:'green',Lost:'red'};return '<span class="badge badge-'+(m[s]||'slate')+'">'+s+'</span>';}
+function prioBadge(p){const m={High:'red',Medium:'amber',Low:'slate'};return '<span class="badge badge-'+(m[p]||'slate')+'">'+p+'</span>';}
+function catBadge(c){const m={Marketing:'blue',Events:'purple',Production:'teal',Advisory:'green',Misc:'slate',Software:'blue',Services:'green',Security:'purple',Hardware:'amber'};return '<span class="badge badge-'+(m[c]||'slate')+'">'+ c+'</span>';}
+
+// ── MODAL CLOSE HELPERS ───────────────────────────────────────────────────
+document.getElementById('addModal').addEventListener('click',function(e){if(e.target===this)closeAddModal();});
+document.getElementById('editModal').addEventListener('click',function(e){if(e.target===this)closeEditModal();});
+document.getElementById('profileModal').addEventListener('click',function(e){if(e.target===this)closeProfileModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAddModal();closeEditModal();closeProfileModal();}});
+</script>
+</body>
+</html>
